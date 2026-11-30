@@ -19,9 +19,11 @@
 * [OpsMon Solutions / Use cases](https://jurassiclab2000-pixel.github.io/opsmon_solutions.html)
 
 ### Puzzle DuoGo!
+* [Puzzle DuoGo! Privacy Policy](https://jurassiclab2000-pixel.github.io/puzzle-duogo-privacy-policy) ([repo](https://github.com/jurassiclab2000-pixel/puzzle-duogo-privacy-policy)
 * [Puzzle DuoGo! Overview](https://jurassiclab2000-pixel.github.io/puzzle_duogo.html)
 
 ### OmniOracle
+* [OmniOracle - Privacy Policy](https://jurassiclab2000-pixel.github.io/omnioracle-privacy-policy/) ([repo](https://github.com/jurassiclab2000-pixel/omnioracle-privacy-policy)
 * [OmniOracle - Your AI Divination](https://jurassiclab2000-pixel.github.io/omnioracle_ai.html)
 
 ### MathAge
