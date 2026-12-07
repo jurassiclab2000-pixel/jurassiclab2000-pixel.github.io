@@ -38,6 +38,7 @@
 ### CopyMe 
 * [CopyMe Privacy Policy](https://jurassiclab2000-pixel.github.io/copyme_privacy_policy.html)
 * [CopyMe - Terms of Use](https://jurassiclab2000-pixel.github.io/copyme_terms_of_use.html)
+* [CopyMe Overview](https://jurassiclab2000-pixel.github.io/copyme.html)
 
 ### Gaia Scout
 * [GaiaScout Privacy Policy](https://jurassiclab2000-pixel.github.io/gaiascout_privacy_policy.html)
