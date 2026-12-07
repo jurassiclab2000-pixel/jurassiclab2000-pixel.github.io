@@ -41,5 +41,5 @@
 
 ### Gaia Scout
 * [GaiaScout Privacy Policy](https://jurassiclab2000-pixel.github.io/gaiascout_privacy_policy.html)
-* [GaiaScout Overview]((https://jurassiclab2000-pixel.github.io/gaiascout.html)
+* [GaiaScout Overview](https://jurassiclab2000-pixel.github.io/gaiascout.html)
   
