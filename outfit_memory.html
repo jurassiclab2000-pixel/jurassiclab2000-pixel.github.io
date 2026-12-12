@@ -116,6 +116,15 @@
     .why-card h3 { font-family: var(--mono); font-size: .95rem; font-weight: 600; margin: 8px 0 4px; }
     .why-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
 
+    /* ── SUPPORT ── */
+    .support { padding: 56px 24px 64px; background: var(--surface); text-align: center; }
+    .support-inner { max-width: 680px; margin: 0 auto; }
+    .support .label { margin-bottom: 8px; }
+    .support h2 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; }
+    .support p { margin: 10px auto 18px; color: var(--muted); font-size: .95rem; }
+    .support a { color: var(--accent); }
+    .support a:hover { text-decoration: underline; }
+
     /* ── FOOTER ── */
     footer {
       text-align: center; padding: 32px 24px 48px; border-top: 1px solid var(--border);
@@ -258,9 +267,20 @@
   </div>
 </section>
 
+<!-- Support & Contact -->
+<section class="support" aria-labelledby="support-title">
+  <div class="support-inner">
+    <div class="label" data-i18n="support_eyebrow"></div>
+    <h2 id="support-title" data-i18n="support_title"></h2>
+    <p data-i18n="support_desc"></p>
+    <a href="mailto:jurassiclab2000@gmail.com" data-i18n="support_email"></a>
+  </div>
+</section>
+
 <footer>
   © 2026 JurassicLab ·
   <a href="https://jurassiclab2000-pixel.github.io/">Home</a> ·
+  <a href="outfitmemory_privacy_policy.html" data-i18n="footer_privacy"></a> ·
   <a href="https://play.google.com/store/apps/details?id=com.jurassiclab.outfitmemory" target="_blank" rel="noopener">Google Play</a>
 </footer>
 
@@ -298,7 +318,10 @@ const I18N = {
     w3_h: "Color Picks", w3_p: "Set top and bottom colors in a tap.",
     w4_h: "Smart Tags", w4_p: "Use suggested tags or type your own.",
     w5_h: "Quick Search", w5_p: "Find any look again in seconds.",
-    w6_h: "Style Insights", w6_p: "Your favorite colors and combos, tracked for you."
+    w6_h: "Style Insights", w6_p: "Your favorite colors and combos, tracked for you.",
+    support_eyebrow: "Support & Contact", support_title: "Need help with Outfit Memory?",
+    support_desc: "Have a question, found a bug, or need help using the app? Get in touch — we’re happy to help.",
+    support_email: "✉️ Email JurassicLab", footer_privacy: "Privacy Policy"
   },
   "zh-TW": {
     title: "Outfit Memory — 穿搭日記",
@@ -332,7 +355,10 @@ const I18N = {
     w3_h: "顏色選擇", w3_p: "輕點即可設定上衣與下身的顏色。",
     w4_h: "智慧標籤", w4_p: "使用建議標籤，或輸入自己的。",
     w5_h: "快速搜尋", w5_p: "幾秒鐘就能找回任何一套穿搭。",
-    w6_h: "風格洞察", w6_p: "你最愛的顏色與搭配，自動幫你統計。"
+    w6_h: "風格洞察", w6_p: "你最愛的顏色與搭配，自動幫你統計。",
+    support_eyebrow: "支援與聯絡", support_title: "需要 Outfit Memory 的協助嗎？",
+    support_desc: "有任何問題、發現錯誤，或需要使用協助嗎？歡迎與我們聯絡，我們很樂意提供協助。",
+    support_email: "✉️ 寄信給 JurassicLab", footer_privacy: "隱私政策"
   },
   "zh-CN": {
     title: "Outfit Memory — 穿搭日记",
@@ -366,7 +392,10 @@ const I18N = {
     w3_h: "颜色选择", w3_p: "轻点即可设置上衣与下装的颜色。",
     w4_h: "智能标签", w4_p: "使用建议标签，或输入自己的。",
     w5_h: "快速搜索", w5_p: "几秒钟就能找回任何一套穿搭。",
-    w6_h: "风格洞察", w6_p: "你最爱的颜色与搭配，自动帮你统计。"
+    w6_h: "风格洞察", w6_p: "你最爱的颜色与搭配，自动帮你统计。",
+    support_eyebrow: "支持与联系", support_title: "需要 Outfit Memory 的帮助吗？",
+    support_desc: "有任何问题、发现错误，或需要使用帮助吗？欢迎联系我们，我们很乐意提供协助。",
+    support_email: "✉️ 给 JurassicLab 发邮件", footer_privacy: "隐私政策"
   },
   ja: {
     title: "Outfit Memory — コーデ日記",
@@ -400,7 +429,10 @@ const I18N = {
     w3_h: "カラー選択", w3_p: "トップスとボトムスの色をタップで設定。",
     w4_h: "スマートタグ", w4_p: "おすすめタグも、自分のタグも使えます。",
     w5_h: "かんたん検索", w5_p: "どのコーデも数秒で見つかります。",
-    w6_h: "スタイル分析", w6_p: "お気に入りの色や組み合わせを自動で集計。"
+    w6_h: "スタイル分析", w6_p: "お気に入りの色や組み合わせを自動で集計。",
+    support_eyebrow: "サポート・お問い合わせ", support_title: "Outfit Memoryについてお困りですか？",
+    support_desc: "ご質問や不具合の報告、アプリの使い方についてのご相談はこちらまで。お気軽にお問い合わせください。",
+    support_email: "✉️ JurassicLabにメールする", footer_privacy: "プライバシーポリシー"
   },
   ko: {
     title: "Outfit Memory — 코디 일기",
@@ -434,7 +466,10 @@ const I18N = {
     w3_h: "색상 선택", w3_p: "상의와 하의 색상을 탭 한 번으로 설정해요.",
     w4_h: "스마트 태그", w4_p: "추천 태그를 쓰거나 직접 입력하세요.",
     w5_h: "빠른 검색", w5_p: "어떤 룩이든 몇 초 만에 찾을 수 있어요.",
-    w6_h: "스타일 인사이트", w6_p: "좋아하는 색상과 조합을 자동으로 집계해요."
+    w6_h: "스타일 인사이트", w6_p: "좋아하는 색상과 조합을 자동으로 집계해요.",
+    support_eyebrow: "지원 및 문의", support_title: "Outfit Memory 사용에 도움이 필요하신가요?",
+    support_desc: "질문이나 오류 제보, 앱 사용에 관한 도움이 필요하시면 언제든 문의해 주세요. 기꺼이 도와드리겠습니다.",
+    support_email: "✉️ JurassicLab에 이메일 보내기", footer_privacy: "개인정보처리방침"
   }
 };
 
