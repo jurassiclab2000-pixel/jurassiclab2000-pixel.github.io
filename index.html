@@ -255,19 +255,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .02em;
-      background: var(--surface2);
-      color: var(--text);
-      transition: border-color .2s, opacity .2s;
-      white-space: nowrap;
+      min-width: 0;
+      transition: opacity .2s;
     }
-    .btn-appstore:hover { border-color: var(--card-accent, var(--accent)); opacity: .82; }
+    .btn-appstore img { display: block; width: 130px; max-width: 100%; height: auto; }
+    .btn-appstore:hover { opacity: .82; }
     .card-footer.has-two-stores { flex-wrap: wrap; }
     .card-footer.has-two-stores .btn-guide { flex: 1 1 100%; }
     .card-footer.has-two-stores .btn-play,
@@ -534,7 +526,9 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
           Google Play
         </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id/6846065382" target="_blank" rel="noopener">App Store</a>
+        <a class="btn-appstore" href="https://apps.apple.com/app/id/6846065382" target="_blank" rel="noopener" aria-label="Download Puzzle DuoGo on the App Store">
+          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
+        </a>
       </div>
     </div>
 
@@ -567,7 +561,9 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
           Google Play
         </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id/6845455443" target="_blank" rel="noopener">App Store</a>
+        <a class="btn-appstore" href="https://apps.apple.com/app/id/6845455443" target="_blank" rel="noopener" aria-label="Download MathAge on the App Store">
+          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
+        </a>
       </div>
     </div>
 
