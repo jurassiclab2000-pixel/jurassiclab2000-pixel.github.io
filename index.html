@@ -5,8 +5,8 @@
      crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jurassic Lab – Android Apps</title>
-  <meta name="description" content="Jurassic Lab crafts simple and powerful Android apps for developers, power users, and curious minds." />
+  <title>Jurassic Lab – Mobile Apps</title>
+  <meta name="description" content="Jurassic Lab crafts simple and powerful mobile apps for developers, power users, and curious minds." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
   <style>
@@ -251,6 +251,27 @@
     }
     .btn-play:hover { opacity: .82; }
     .btn-play svg { flex-shrink: 0; }
+    .btn-appstore {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      background: var(--surface2);
+      color: var(--text);
+      transition: border-color .2s, opacity .2s;
+      white-space: nowrap;
+    }
+    .btn-appstore:hover { border-color: var(--card-accent, var(--accent)); opacity: .82; }
+    .card-footer.has-two-stores { flex-wrap: wrap; }
+    .card-footer.has-two-stores .btn-guide { flex: 1 1 100%; }
+    .card-footer.has-two-stores .btn-play,
+    .card-footer.has-two-stores .btn-appstore { flex: 1 1 0; justify-content: center; }
 
     /* ── ACCENT BAR on hover ── */
     .app-card::after {
@@ -291,12 +312,68 @@
     <img class="lab-logo-img" src="img/jurassic-lab-avatar-small.png" alt="Jurassic Lab logo" />
     <span class="lab-name">Jurassic Lab</span>
   </div>
-  <h1>Simple. Powerful.<br><em>Android Apps.</em></h1>
+  <h1>Simple. Powerful.<br><em>Mobile Apps.</em></h1>
   <p>Crafting tools for developers, power users, and curious minds — lightweight, privacy-first, no fluff.</p>
 </header>
 
 <main>
   <div class="apps-grid">
+
+    <!-- CopyMe -->
+    <div class="app-card" style="--card-accent: #58a6ff;">
+      <div class="card-top">
+        <div class="card-header">
+          <div class="app-icon-wrap">
+            <img src="img/copyme_icon.png" alt="CopyMe icon" onerror="this.style.display='none'; this.parentElement.textContent='🗣️'" />
+          </div>
+          <div class="card-title-group">
+            <div class="card-title">CopyMe</div>
+            <span class="card-tag">Language · Speaking</span>
+          </div>
+        </div>
+        <p class="card-desc">Build natural English speaking fluency and listening rhythm with shadowing practice.</p>
+        <div class="card-pills">
+          <span class="pill">English Shadowing</span>
+          <span class="pill">Speaking Practice</span>
+          <span class="pill">iOS version in review</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-guide" href="https://jurassiclab2000-pixel.github.io/copyme.html">Learn More →</a>
+        <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.jurassiclab.copyme" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
+
+    <!-- GaiaScout -->
+    <div class="app-card" style="--card-accent: #3fb950;">
+      <div class="card-top">
+        <div class="card-header">
+          <div class="app-icon-wrap">
+            <img src="img/gaiascout_icon.png" alt="GaiaScout icon" onerror="this.style.display='none'; this.parentElement.textContent='🌍'" />
+          </div>
+          <div class="card-title-group">
+            <div class="card-title">GaiaScout</div>
+            <span class="card-tag" style="--card-accent:#3fb950; background:rgba(63,185,80,.06);">Nature · Live Cams</span>
+          </div>
+        </div>
+        <p class="card-desc">Explore live camera streams from around the globe — wildlife, landscapes, oceans, cities, and space.</p>
+        <div class="card-pills">
+          <span class="pill">Wildlife &amp; Nature</span>
+          <span class="pill">Live Cameras</span>
+          <span class="pill">iOS version in review</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-guide" href="https://jurassiclab2000-pixel.github.io/gaiascout.html">Learn More →</a>
+        <a class="btn-play" style="background:#3fb950;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.gaiascout" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
 
     <!-- Outfit Memory -->
     <div class="app-card" style="--card-accent: #f778ba;">
@@ -451,12 +528,13 @@
           <span class="pill">All Ages</span>
         </div>
       </div>
-      <div class="card-footer">
+      <div class="card-footer has-two-stores">
         <a class="btn-guide" href="https://jurassiclab2000-pixel.github.io/puzzle_duogo.html">Learn More →</a>
         <a class="btn-play" style="background:#f0883e;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.puzzleduogo" target="_blank" rel="noopener">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
-          Play
+          Google Play
         </a>
+        <a class="btn-appstore" href="https://apps.apple.com/app/id/6846065382" target="_blank" rel="noopener">App Store</a>
       </div>
     </div>
 
@@ -483,12 +561,13 @@
           <span class="pill">Education</span>
         </div>
       </div>
-      <div class="card-footer">
+      <div class="card-footer has-two-stores">
         <a class="btn-guide" href="https://jurassiclab2000-pixel.github.io/mathage.html">Learn More →</a>
         <a class="btn-play" style="background:#e3b341;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.mathage" target="_blank" rel="noopener">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
-          Play
+          Google Play
         </a>
+        <a class="btn-appstore" href="https://apps.apple.com/app/id/6845455443" target="_blank" rel="noopener">App Store</a>
       </div>
     </div>
 
