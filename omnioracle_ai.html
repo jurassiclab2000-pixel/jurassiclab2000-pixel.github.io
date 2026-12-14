@@ -6,7 +6,7 @@
 <title>OmniOracle — AI Divination</title>
 <meta name="description" content="OmniOracle — AI-powered divination app combining I-Ching, Tarot, Rune, Horoscope, and Astrology Dice. Mirror your future.">
 <meta name="keywords" content="OmniOracle, AI divination, I-Ching, Tarot, Rune, Horoscope, Astrology Dice, fortune telling app, Android app">
-<meta name="author" content="JurassicLab">
+<meta name="author" content="Jurassic Lab">
 <meta property="og:title" content="OmniOracle — AI Divination">
 <meta property="og:description" content="Five ancient wisdom systems, powered by AI. Mirror your future.">
 <meta property="og:type" content="website">
@@ -386,6 +386,53 @@ footer {
 footer a { color: var(--gold-dim); text-decoration: none; }
 footer a:hover { color: var(--gold); }
 
+/* ── TECHNICAL SUPPORT ── */
+.support-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+.support-box .section-body { margin-bottom: 18px; }
+.support-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.support-list strong { color: var(--text); }
+.contact-card {
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.contact-card h3 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.contact-card p { color: var(--text-dim); font-size: 13px; margin-bottom: 16px; }
+.email-pill {
+  display: inline-block;
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 9px 16px;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.email-pill:hover { border-color: var(--gold); color: var(--gold); }
+
 /* ── RESPONSIVE ── */
 @media (max-width: 640px) {
   .feature { grid-template-columns: 1fr; gap: 32px; }
@@ -393,6 +440,7 @@ footer a:hover { color: var(--gold); }
   .feature-img { order: -1; }
   .feature-img img { max-width: 180px; }
   .screenshots-grid { justify-content: flex-start; }
+  .support-box { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
 }
 
 /* ── I18N ── */
@@ -417,7 +465,7 @@ footer a:hover { color: var(--gold); }
 
 <!-- HERO -->
 <header class="hero">
-  <div class="hero-eyebrow">✦ &nbsp; JurassicLab &nbsp; ✦</div>
+  <div class="hero-eyebrow">✦ &nbsp; Jurassic Lab &nbsp; ✦</div>
   <div class="hero-logo">OmniOracle</div>
   <div class="hero-tagline">
     <span data-lang="en" class="active">Mirror Your Future</span>
@@ -820,9 +868,47 @@ footer a:hover { color: var(--gold); }
   </div>
 </div>
 
+<!-- TECHNICAL SUPPORT -->
+<section class="section" id="support">
+  <div class="support-box">
+    <div>
+      <div class="section-eyebrow">✦ <span data-lang="en" class="active">Support</span><span data-lang="zh-tw">支援</span><span data-lang="zh-cn">支持</span><span data-lang="ja">サポート</span><span data-lang="ko">지원</span><span data-lang="es">Soporte</span><span data-lang="de">Support</span></div>
+      <h2 class="section-title">
+        <span data-lang="en" class="active">Technical Support &amp; Contact</span>
+        <span data-lang="zh-tw">技術支援與聯絡方式</span>
+        <span data-lang="zh-cn">技术支持与联系方式</span>
+        <span data-lang="ja">テクニカルサポートとお問い合わせ</span>
+        <span data-lang="ko">기술 지원 및 문의</span>
+        <span data-lang="es">Soporte técnico y contacto</span>
+        <span data-lang="de">Technischer Support &amp; Kontakt</span>
+      </h2>
+      <p class="section-body">
+        <span data-lang="en" class="active">Need help with OmniOracle or have feedback to share? Contact our developer support team.</span>
+        <span data-lang="zh-tw">需要 OmniOracle 使用協助，或想提供意見回饋嗎？請聯絡我們的開發者支援團隊。</span>
+        <span data-lang="zh-cn">需要 OmniOracle 使用帮助，或想提供意见反馈吗？请联系开发者支持团队。</span>
+        <span data-lang="ja">OmniOracle の使い方でお困りですか？ご意見やご感想も、開発者サポートまでお寄せください。</span>
+        <span data-lang="ko">OmniOracle 사용에 도움이 필요하거나 의견이 있으신가요? 개발자 지원팀에 문의해 주세요.</span>
+        <span data-lang="es">¿Necesitas ayuda con OmniOracle o quieres compartir tus comentarios? Contacta con nuestro equipo de soporte.</span>
+        <span data-lang="de">Brauchst du Hilfe zu OmniOracle oder möchtest du Feedback geben? Kontaktiere unser Entwickler Supportteam.</span>
+      </p>
+      <ul class="support-list">
+        <li><strong><span data-lang="en" class="active">Developer:</span><span data-lang="zh-tw">開發者：</span><span data-lang="zh-cn">开发者：</span><span data-lang="ja">開発者：</span><span data-lang="ko">개발자:</span><span data-lang="es">Desarrollador:</span><span data-lang="de">Entwickler:</span></strong> Jurassic Lab</li>
+        <li><strong><span data-lang="en" class="active">Platform:</span><span data-lang="zh-tw">平台：</span><span data-lang="zh-cn">平台：</span><span data-lang="ja">プラットフォーム：</span><span data-lang="ko">플랫폼:</span><span data-lang="es">Plataforma:</span><span data-lang="de">Plattform:</span></strong> Google Play</li>
+        <li><strong><span data-lang="en" class="active">Response time:</span><span data-lang="zh-tw">回覆時間：</span><span data-lang="zh-cn">回复时间：</span><span data-lang="ja">返信目安：</span><span data-lang="ko">응답 시간:</span><span data-lang="es">Tiempo de respuesta:</span><span data-lang="de">Antwortzeit:</span></strong> <span data-lang="en" class="active">Typically within 1–2 business days</span><span data-lang="zh-tw">通常於 1–2 個工作日內</span><span data-lang="zh-cn">通常在 1–2 个工作日内</span><span data-lang="ja">通常 1～2 営業日以内</span><span data-lang="ko">보통 영업일 기준 1~2일 이내</span><span data-lang="es">Normalmente en 1–2 días laborables</span><span data-lang="de">In der Regel innerhalb von 1–2 Werktagen</span></li>
+        <li><strong><span data-lang="en" class="active">Support tip:</span><span data-lang="zh-tw">回報提示：</span><span data-lang="zh-cn">反馈提示：</span><span data-lang="ja">お問い合わせのヒント：</span><span data-lang="ko">문의 팁:</span><span data-lang="es">Consejo:</span><span data-lang="de">Tipp:</span></strong> <span data-lang="en" class="active">Include your device model, OS version, and a description of the issue.</span><span data-lang="zh-tw">請附上裝置型號、作業系統版本及問題描述。</span><span data-lang="zh-cn">请附上设备型号、操作系统版本和问题描述。</span><span data-lang="ja">端末の機種、OS バージョン、問題の説明をお知らせください。</span><span data-lang="ko">기기 모델, OS 버전 및 문제 설명을 함께 보내 주세요.</span><span data-lang="es">Incluye el modelo del dispositivo, la versión del sistema y una descripción del problema.</span><span data-lang="de">Nenne dein Gerätemodell, die Betriebssystemversion und eine Beschreibung des Problems.</span></li>
+      </ul>
+    </div>
+    <div class="contact-card">
+      <h3><span data-lang="en" class="active">Technical Support Contact</span><span data-lang="zh-tw">技術支援聯絡信箱</span><span data-lang="zh-cn">技术支持联系邮箱</span><span data-lang="ja">テクニカルサポート窓口</span><span data-lang="ko">기술 지원 문의</span><span data-lang="es">Contacto de soporte técnico</span><span data-lang="de">Kontakt zum technischen Support</span></h3>
+      <p><span data-lang="en" class="active">Email us for bug reports, app help, or other inquiries:</span><span data-lang="zh-tw">如需回報錯誤、尋求應用程式協助或洽詢其他事宜，請寄信給我們：</span><span data-lang="zh-cn">如需反馈问题、寻求应用帮助或咨询其他事宜，请发送邮件：</span><span data-lang="ja">不具合の報告、アプリのサポート、その他のお問い合わせはこちら：</span><span data-lang="ko">버그 신고, 앱 지원 및 기타 문의는 이메일로 연락해 주세요:</span><span data-lang="es">Escríbenos para informar de errores, pedir ayuda o realizar consultas:</span><span data-lang="de">Schreib uns bei Fehlern, Fragen zur App oder anderen Anliegen:</span></p>
+      <a class="email-pill" href="mailto:jurassiclab2000@gmail.com?subject=OmniOracle%20Technical%20Support">jurassiclab2000@gmail.com</a>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 JurassicLab &nbsp;·&nbsp;
+  <p>© 2026 Jurassic Lab &nbsp;·&nbsp;
     <a href="https://play.google.com/store/apps/details?id=com.jurassiclab.omnioracle" target="_blank" rel="noopener">
       <span data-lang="en" class="active">Download on Google Play</span><span data-lang="zh-tw">Google Play 下載</span><span data-lang="zh-cn">Google Play 下载</span><span data-lang="ja">Google Play</span><span data-lang="ko">Google Play</span><span data-lang="es">Google Play</span><span data-lang="de">Google Play</span>
     </a>
