@@ -1,0 +1,98 @@
+name: Update PalTime city data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paltime-city-data
+  cancel-in-progress: false
+
+jobs:
+  update-city-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Download GeoNames source files
+        run: |
+          mkdir -p /tmp/geonames
+          curl --fail --location --retry 3 https://download.geonames.org/export/dump/cities5000.zip -o /tmp/geonames/cities5000.zip
+          curl --fail --location --retry 3 https://download.geonames.org/export/dump/countryInfo.txt -o /tmp/geonames/countryInfo.txt
+          curl --fail --location --retry 3 https://download.geonames.org/export/dump/admin1CodesASCII.txt -o /tmp/geonames/admin1CodesASCII.txt
+          unzip -p /tmp/geonames/cities5000.zip cities5000.txt > /tmp/geonames/cities5000.txt
+      - name: Build and validate the city catalog
+        run: |
+          python paltime-data/tools/build_city_catalog.py \
+            --source /tmp/geonames/cities5000.txt \
+            --countries /tmp/geonames/countryInfo.txt \
+            --admin1 /tmp/geonames/admin1CodesASCII.txt \
+            --output paltime-data/v1/cities.json
+      - name: Download the latest timezone database
+        run: |
+          python - <<'PY'
+          import json, pathlib, tarfile, urllib.request
+          package = json.load(urllib.request.urlopen("https://pub.dev/api/packages/timezone"))
+          latest = package["versions"][-1]
+          archive_path = pathlib.Path("/tmp/timezone.tar.gz")
+          urllib.request.urlretrieve(latest["archive_url"], archive_path)
+          with tarfile.open(archive_path, "r:gz") as archive:
+              member = next(item for item in archive.getmembers()
+                            if item.name.endswith("lib/data/latest_all.tzf"))
+              timezone_bytes = archive.extractfile(member).read()
+          target = pathlib.Path("paltime-data/v1/timezone.tzf")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(timezone_bytes)
+          pathlib.Path("/tmp/paltime-tzdb-version").write_text(latest["version"])
+          PY
+      - name: Write data manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          city_path = pathlib.Path("paltime-data/v1/cities.json")
+          timezone_path = pathlib.Path("paltime-data/v1/timezone.tzf")
+          city_hash = hashlib.sha256(city_path.read_bytes()).hexdigest()
+          timezone_hash = hashlib.sha256(timezone_path.read_bytes()).hexdigest()
+          tzdb_version = pathlib.Path("/tmp/paltime-tzdb-version").read_text()
+          manifest_path = pathlib.Path("paltime-data/v1/manifest.json")
+          if manifest_path.exists():
+              old = json.loads(manifest_path.read_text(encoding="utf-8"))
+              old_files = old.get("files", {})
+              if (old.get("cityDataVersion") == city_hash
+                      and old.get("tzdbVersion") == tzdb_version
+                      and old_files.get("cities", {}).get("sha256") == city_hash
+                      and old_files.get("timezone", {}).get("sha256") == timezone_hash):
+                  print("City catalog and timezone database are unchanged.")
+                  raise SystemExit(0)
+          manifest = {
+              "schemaVersion": 1,
+              "cityDataVersion": city_hash,
+              "tzdbVersion": tzdb_version,
+              "generatedAt": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+              "source": "GeoNames cities5000",
+              "license": "CC BY 4.0",
+              "files": {
+                  "cities": {"path": "cities.json", "sha256": city_hash},
+                  "timezone": {"path": "timezone.tzf", "sha256": timezone_hash},
+              },
+          }
+          manifest_path.write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Commit updated catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paltime-data/v1/cities.json paltime-data/v1/timezone.tzf paltime-data/v1/manifest.json
+          if git diff --cached --quiet; then
+            echo "City catalog is unchanged."
+            exit 0
+          fi
+          git commit -m "Update PalTime city catalog"
+          git push
