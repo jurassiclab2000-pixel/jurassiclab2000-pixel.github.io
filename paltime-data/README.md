@@ -17,3 +17,5 @@
 - `v1/timezone.tzf`: serialized timezone database; the app activates a downloaded version on next launch.
 
 To regenerate locally, see `tools/build_city_catalog.py` and provide the three source files listed above.
+
+For the mobile app's manifest checks, hash validation, and sync cadence, see [`docs/city-data-updates.md`](../docs/city-data-updates.md).
