@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "cityDataVersion": "6dd20759def6dbfa67647278141530fa72a87cd0c14f71774ec5e56537145e43",
+  "tzdbVersion": "0.11.2",
+  "generatedAt": "2026-12-18T03:32:07.480829+00:00",
+  "source": "GeoNames cities5000",
+  "license": "CC BY 4.0",
+  "files": {
+    "cities": {
+      "path": "cities.json.gz",
+      "sha256": "6dd20759def6dbfa67647278141530fa72a87cd0c14f71774ec5e56537145e43",
+      "encoding": "gzip"
+    },
+    "timezone": {
+      "path": "timezone.tzf",
+      "sha256": "86a4e2c9b047275d1948a98e5c5023b39bcae3fb2b440b3027cac7a3665fedfe"
+    }
+  }
+}
