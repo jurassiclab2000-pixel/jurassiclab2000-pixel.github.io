@@ -13,21 +13,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-city-catalog:
+  update-city-data:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.11"
+      - name: Install city database builder dependencies
+        run: python -m pip install -r paltime-data/tools/requirements-city-db.txt
       - name: Download GeoNames source files
         run: |
           mkdir -p /tmp/geonames
-          curl --fail --location --retry 3 https://download.geonames.org/export/dump/cities5000.zip -o /tmp/geonames/cities5000.zip
-          curl --fail --location --retry 3 https://download.geonames.org/export/dump/countryInfo.txt -o /tmp/geonames/countryInfo.txt
-          curl --fail --location --retry 3 https://download.geonames.org/export/dump/admin1CodesASCII.txt -o /tmp/geonames/admin1CodesASCII.txt
-          unzip -p /tmp/geonames/cities5000.zip cities5000.txt > /tmp/geonames/cities5000.txt
-      - name: Build and validate the city catalog
+          for dataset in cities15000 cities5000 cities1000 alternateNamesV2; do
+            curl --fail --location --retry 3 "https://download.geonames.org/export/dump/${dataset}.zip" \
+              --output "/tmp/geonames/${dataset}.zip"
+          done
+          for dataset in cities15000 cities5000 cities1000; do
+            unzip -p "/tmp/geonames/${dataset}.zip" "${dataset}.txt" \
+              > "/tmp/geonames/${dataset}.txt"
+          done
+          unzip -p /tmp/geonames/alternateNamesV2.zip alternateNamesV2.txt \
+            > /tmp/geonames/alternateNamesV2.txt
+          curl --fail --location --retry 3 https://download.geonames.org/export/dump/countryInfo.txt \
+            --output /tmp/geonames/countryInfo.txt
+          curl --fail --location --retry 3 https://download.geonames.org/export/dump/admin1CodesASCII.txt \
+            --output /tmp/geonames/admin1CodesASCII.txt
+      - name: Build multilingual SQLite database
+        run: |
+          python paltime-data/tools/build_city_db.py \
+            --cities15000 /tmp/geonames/cities15000.txt \
+            --cities5000 /tmp/geonames/cities5000.txt \
+            --cities1000 /tmp/geonames/cities1000.txt \
+            --alternates /tmp/geonames/alternateNamesV2.txt \
+            --countries /tmp/geonames/countryInfo.txt \
+            --admin1 /tmp/geonames/admin1CodesASCII.txt \
+            --out paltime-data/v1/city.db \
+            --t2s-table-out /tmp/t2s_table.dart \
+            --golden-out /tmp/normalize_golden.json
+      - name: Build compatibility JSON catalog
         run: |
           python paltime-data/tools/build_city_catalog.py \
             --source /tmp/geonames/cities5000.txt \
@@ -47,57 +71,54 @@ jobs:
               member = next(item for item in archive.getmembers()
                             if item.name.endswith("lib/data/latest_all.tzf"))
               timezone_bytes = archive.extractfile(member).read()
-          target = pathlib.Path("paltime-data/v1/timezone.tzf")
-          target.parent.mkdir(parents=True, exist_ok=True)
-          target.write_bytes(timezone_bytes)
+          pathlib.Path("paltime-data/v1/timezone.tzf").write_bytes(timezone_bytes)
           pathlib.Path("/tmp/paltime-tzdb-version").write_text(latest["version"])
           PY
       - name: Write data manifest
         run: |
           python - <<'PY'
-          import hashlib, json, pathlib
-          city_path = pathlib.Path("paltime-data/v1/cities.json.gz")
-          timezone_path = pathlib.Path("paltime-data/v1/timezone.tzf")
-          city_hash = hashlib.sha256(city_path.read_bytes()).hexdigest()
-          timezone_hash = hashlib.sha256(timezone_path.read_bytes()).hexdigest()
+          import datetime, hashlib, json, pathlib
+          root = pathlib.Path("paltime-data/v1")
+          city_db = root / "city.db"
+          cities = root / "cities.json.gz"
+          timezone = root / "timezone.tzf"
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          city_hash, catalog_hash, timezone_hash = map(digest, (city_db, cities, timezone))
           tzdb_version = pathlib.Path("/tmp/paltime-tzdb-version").read_text()
-          manifest_path = pathlib.Path("paltime-data/v1/manifest.json")
+          manifest_path = root / "manifest.json"
           if manifest_path.exists():
               old = json.loads(manifest_path.read_text(encoding="utf-8"))
               old_files = old.get("files", {})
               if (old.get("cityDataVersion") == city_hash
                       and old.get("tzdbVersion") == tzdb_version
-                      and old_files.get("cities", {}).get("sha256") == city_hash
+                      and old_files.get("cityDb", {}).get("sha256") == city_hash
+                      and old_files.get("cities", {}).get("sha256") == catalog_hash
                       and old_files.get("timezone", {}).get("sha256") == timezone_hash):
-                  print("City catalog and timezone database are unchanged.")
+                  print("City data and timezone database are unchanged.")
                   raise SystemExit(0)
           manifest = {
               "schemaVersion": 1,
               "cityDataVersion": city_hash,
               "tzdbVersion": tzdb_version,
-              "generatedAt": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
-              "source": "GeoNames cities5000",
-              "license": "CC BY 4.0",
+              "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "source": "GeoNames cities15000 + alternateNamesV2; Unicode CLDR",
+              "license": "GeoNames CC BY 4.0; Unicode CLDR license",
               "files": {
-                  "cities": {
-                      "path": "cities.json.gz",
-                      "sha256": city_hash,
-                      "encoding": "gzip",
-                  },
+                  "cityDb": {"path": "city.db", "sha256": city_hash},
+                  "cities": {"path": "cities.json.gz", "sha256": catalog_hash, "encoding": "gzip"},
                   "timezone": {"path": "timezone.tzf", "sha256": timezone_hash},
               },
           }
-          manifest_path.write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
-      - name: Commit updated catalog
+      - name: Commit updated city data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A paltime-data/v1
           if git diff --cached --quiet; then
-            echo "City catalog is unchanged."
+            echo "City data is unchanged."
             exit 0
           fi
-          git commit -m "Update PalTime city catalog"
+          git commit -m "Update PalTime multilingual city data"
           git push
