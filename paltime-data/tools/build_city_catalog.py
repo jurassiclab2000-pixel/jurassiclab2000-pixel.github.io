@@ -2,6 +2,7 @@
 """Build PalTime's compact city catalog from GeoNames cities5000.txt."""
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -26,7 +27,9 @@ def read_admin_names(path: Path) -> dict[str, str]:
     return result
 
 
-def build(source: Path, countries_path: Path, admin_path: Path) -> list[dict]:
+def build(
+    source: Path, countries_path: Path, admin_path: Path, alias_limit: int
+) -> list[dict]:
     countries = read_country_names(countries_path)
     admin_names = read_admin_names(admin_path)
     cities = []
@@ -50,8 +53,6 @@ def build(source: Path, countries_path: Path, admin_path: Path) -> list[dict]:
             continue
         try:
             population = int(fields[14] or "0")
-            lat = float(latitude)
-            lon = float(longitude)
         except ValueError:
             continue
         if geoname_id in seen_ids:
@@ -60,6 +61,8 @@ def build(source: Path, countries_path: Path, admin_path: Path) -> list[dict]:
         aliases = []
         alias_keys = set()
         for alias in [ascii_name, *raw_aliases.split(",")]:
+            if len(aliases) >= alias_limit:
+                break
             alias = alias.strip()
             key = alias.casefold()
             if (
@@ -70,25 +73,24 @@ def build(source: Path, countries_path: Path, admin_path: Path) -> list[dict]:
             ):
                 aliases.append(alias)
                 alias_keys.add(key)
-            if len(aliases) >= 30:
-                break
         admin_name = admin_names.get(f"{country_code}.{admin1}", "") if admin1 else ""
-        cities.append({
-            "id": int(geoname_id),
+        city = {
             "name": name,
             "countryCode": country_code,
             "countryName": countries.get(country_code, country_code),
-            "adminName": admin_name,
             "timezone": timezone,
-            "population": population,
-            "latitude": lat,
-            "longitude": lon,
-            "aliases": aliases,
-        })
-    cities.sort(key=lambda city: (-city["population"], city["name"].casefold(), city["id"]))
+        }
+        if admin_name:
+            city["adminName"] = admin_name
+        if aliases:
+            city["aliases"] = aliases
+        cities.append((population, name.casefold(), int(geoname_id), city))
     if len(cities) < 10000:
-        raise ValueError(f"Source produced only {len(cities):,} cities; refusing to publish")
-    return cities
+        raise ValueError(
+            f"Source produced only {len(cities):,} cities; refusing to publish"
+        )
+    cities.sort(key=lambda item: (-item[0], item[1], item[2]))
+    return [item[3] for item in cities]
 
 
 def main() -> None:
@@ -97,11 +99,18 @@ def main() -> None:
     parser.add_argument("--countries", type=Path, required=True, help="GeoNames countryInfo.txt")
     parser.add_argument("--admin1", type=Path, required=True, help="GeoNames admin1CodesASCII.txt")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--alias-limit", type=int, default=10)
     args = parser.parse_args()
-    cities = build(args.source, args.countries, args.admin1)
+    if args.alias_limit < 0:
+        parser.error("--alias-limit must be zero or greater")
+    cities = build(args.source, args.countries, args.admin1, args.alias_limit)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(cities, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"Wrote {len(cities):,} unique cities to {args.output}")
+    raw = json.dumps(cities, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if args.output.suffix == ".gz":
+        args.output.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
+    else:
+        args.output.write_bytes(raw + b"\n")
+    print(f"Wrote {len(cities):,} unique cities ({args.output.stat().st_size:,} bytes) to {args.output}")
 
 
 if __name__ == "__main__":

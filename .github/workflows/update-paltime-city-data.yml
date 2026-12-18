@@ -33,7 +33,8 @@ jobs:
             --source /tmp/geonames/cities5000.txt \
             --countries /tmp/geonames/countryInfo.txt \
             --admin1 /tmp/geonames/admin1CodesASCII.txt \
-            --output paltime-data/v1/cities.json
+            --output paltime-data/v1/cities.json.gz \
+            --alias-limit 10
       - name: Download the latest timezone database
         run: |
           python - <<'PY'
@@ -55,7 +56,7 @@ jobs:
         run: |
           python - <<'PY'
           import hashlib, json, pathlib
-          city_path = pathlib.Path("paltime-data/v1/cities.json")
+          city_path = pathlib.Path("paltime-data/v1/cities.json.gz")
           timezone_path = pathlib.Path("paltime-data/v1/timezone.tzf")
           city_hash = hashlib.sha256(city_path.read_bytes()).hexdigest()
           timezone_hash = hashlib.sha256(timezone_path.read_bytes()).hexdigest()
@@ -78,7 +79,11 @@ jobs:
               "source": "GeoNames cities5000",
               "license": "CC BY 4.0",
               "files": {
-                  "cities": {"path": "cities.json", "sha256": city_hash},
+                  "cities": {
+                      "path": "cities.json.gz",
+                      "sha256": city_hash,
+                      "encoding": "gzip",
+                  },
                   "timezone": {"path": "timezone.tzf", "sha256": timezone_hash},
               },
           }
@@ -89,7 +94,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paltime-data/v1/cities.json paltime-data/v1/timezone.tzf paltime-data/v1/manifest.json
+          git add -A paltime-data/v1
           if git diff --cached --quiet; then
             echo "City catalog is unchanged."
             exit 0
