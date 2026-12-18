@@ -1,0 +1,11 @@
+[
+  {"locale": "en", "geonames": ["en"]},
+  {"locale": "zh-Hant", "geonames": ["zh-TW", "zh-HK", "zh-Hant"]},
+  {"locale": "zh-Hans", "geonames": ["zh-CN", "zh-SG", "zh-Hans"]},
+  {"locale": "ja", "geonames": ["ja"]},
+  {"locale": "ko", "geonames": ["ko"]},
+  {"locale": "es", "geonames": ["es"]},
+  {"locale": "fr", "geonames": ["fr"]},
+  {"locale": "de", "geonames": ["de"]},
+  {"locale": "pt", "geonames": ["pt", "pt-BR"]}
+]

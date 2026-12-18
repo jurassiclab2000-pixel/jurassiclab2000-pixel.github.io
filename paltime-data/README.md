@@ -1,21 +1,24 @@
 # PalTime city data
 
-`v1/cities.json.gz` and `v1/timezone.tzf` are generated data used by PalTime. The weekly GitHub Actions workflow downloads the source files from GeoNames, fetches the latest timezone package from pub.dev, and publishes a new version only when the normalized catalog or timezone database changes.
+The weekly GitHub Actions workflow publishes three artifacts under `v1/`:
+
+- `city.db`: offline multilingual SQLite city index used by current PalTime builds.
+- `cities.json.gz`: compatibility catalog for older mobile app builds.
+- `timezone.tzf`: serialized IANA time-zone database, updated independently.
+- `manifest.json`: schema and data versions plus SHA-256 hashes for each artifact.
+
+The city database is generated from GeoNames city and alternate-name files,
+using the supported locales in `tools/locales.json`. Its builder and pinned
+build-only dependencies are stored under `tools/`. Source dumps are downloaded
+into a temporary GitHub Actions directory and are not committed.
 
 ## Source and attribution
 
-- GeoNames `cities5000.zip`, `countryInfo.txt`, and `admin1CodesASCII.txt`
-- The latest `timezone` package on [pub.dev](https://pub.dev/packages/timezone), containing IANA tzdb data.
-- Data license: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Source: [GeoNames](https://www.geonames.org/)
-- The generated catalog is an adapted subset. It keeps populated places with an IANA time zone, sorts them by population, then keeps only app fields and up to 10 alternate names per city.
+- GeoNames city catalogs, `alternateNamesV2`, country names, and administrative-area names.
+- Country display names from Unicode CLDR via Babel.
+- GeoNames data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); CLDR uses the Unicode License.
+- The mobile app's About / Licenses page and this feed provide attribution.
 
-## Generated files
-
-- `v1/cities.json.gz`: gzip-compressed UTF-8 JSON sorted by population descending.
-- `v1/manifest.json`: content hash and data version used by the app updater.
-- `v1/timezone.tzf`: serialized timezone database; the app activates a downloaded version on next launch.
-
-To regenerate locally, see `tools/build_city_catalog.py` and provide the three source files listed above.
-
-For the mobile app's manifest checks, hash validation, and sync cadence, see [`docs/city-data-updates.md`](../docs/city-data-updates.md).
+To reproduce the database locally, install `tools/requirements-city-db.txt` and
+run `tools/build_city_db.py` with the six GeoNames input files. See the app
+repository's `docs/city-catalog.md` for the command and build details.
