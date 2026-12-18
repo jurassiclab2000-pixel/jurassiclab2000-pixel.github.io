@@ -43,4 +43,8 @@
 ### Gaia Scout
 * [GaiaScout Privacy Policy](https://jurassiclab2000-pixel.github.io/gaiascout_privacy_policy.html)
 * [GaiaScout Overview](https://jurassiclab2000-pixel.github.io/gaiascout.html)
-  
+
+### World Time Pal
+* [World Time Pal Privacy Policy](https://jurassiclab2000-pixel.github.io/world_time_pal_privacy_policy.html)
+* [World Time Pal Overview](https://jurassiclab2000-pixel.github.io/world_time_pal.html)
+
