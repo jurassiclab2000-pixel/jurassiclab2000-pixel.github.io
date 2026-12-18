@@ -261,6 +261,20 @@
     }
     .btn-appstore img { display: block; width: 130px; max-width: 100%; height: auto; }
     .btn-appstore:hover { opacity: .82; }
+    .btn-soon {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px dashed var(--border);
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+      opacity: .75;
+      cursor: default;
+      user-select: none;
+      white-space: nowrap;
+    }
     .card-footer.has-two-stores { flex-wrap: wrap; }
     .card-footer.has-two-stores .btn-guide { flex: 1 1 100%; }
     .card-footer.has-two-stores .btn-play,
@@ -311,6 +325,36 @@
 
 <main>
   <div class="apps-grid">
+
+    <!-- World Time Pal -->
+    <div class="app-card" style="--card-accent: #2dd4bf;">
+      <div class="card-top">
+        <div class="card-header">
+          <div class="app-icon-wrap">
+            <img
+              src="img/world_time_pal_icon.png"
+              alt="World Time Pal icon"
+              onerror="this.style.display='none'; this.parentElement.textContent='🕑'"
+            />
+          </div>
+          <div class="card-title-group">
+            <div class="card-title">World Time Pal</div>
+            <span class="card-tag" style="--card-accent:#2dd4bf; background:rgba(45,212,191,.06);">Time · Time Zones</span>
+          </div>
+        </div>
+        <p class="card-desc">Compare local times across cities, select and compare time ranges across time zones, then copy or share the details. Time together, anywhere.</p>
+        <div class="card-pills">
+          <span class="pill">Multi-City Timeline</span>
+          <span class="pill">Time Range Picker</span>
+          <span class="pill">Copy &amp; Share</span>
+          <span class="pill">iOS &amp; Android</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a class="btn-guide" href="world_time_pal.html">Learn More →</a>
+        <span class="btn-soon" aria-label="Coming soon on Google Play and the App Store">Coming Soon</span>
+      </div>
+    </div>
 
     <!-- CopyMe -->
     <div class="app-card" style="--card-accent: #58a6ff;">

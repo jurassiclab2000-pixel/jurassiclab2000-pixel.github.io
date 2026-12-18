@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Time Pal: Time Together, Anywhere</title>
+    <meta name="description" content="Compare local times across cities, select and compare time ranges across time zones, then copy or share the details with World Time Pal.">
+    <style>
+        :root {
+            --bg-primary: #0b141f;
+            --bg-secondary: #111d2b;
+            --bg-card: #172635;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #2dd4bf;
+            --accent-sage: #a9c9b7;
+            --accent-hover: #14b8a6;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        header {
+            background-color: rgba(11, 20, 31, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-container {
+            max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 0.75rem;
+            font-size: 1.25rem; font-weight: 700; color: var(--text-primary);
+        }
+        .brand img {
+            width: 38px; height: 38px; border-radius: 10px;
+            object-fit: cover; background-color: var(--bg-card);
+        }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a, .nav-links span {
+            color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links .nav-soon { opacity: 0.6; cursor: default; }
+        .hero {
+            max-width: 1100px; margin: 0 auto; padding: 4.5rem 1.5rem;
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
+        }
+        .badge {
+            display: inline-block; background: rgba(45, 212, 191, 0.12); color: var(--accent);
+            padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 1rem; border: 1px solid rgba(45, 212, 191, 0.3);
+        }
+        .hero h1 {
+            font-size: 2.75rem; line-height: 1.2; margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a9c9b7 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem; }
+        .cta-group { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+        .btn-disabled {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background-color: var(--bg-card); color: var(--text-secondary);
+            border: 1px dashed rgba(148, 163, 184, 0.5); font-weight: 600;
+            padding: 0.85rem 1.6rem; border-radius: 12px; font-size: 1rem;
+            cursor: default; user-select: none;
+        }
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background-color: var(--bg-card); color: var(--text-primary);
+            border: 1px solid var(--border-color); font-weight: 600;
+            padding: 0.85rem 1.4rem; border-radius: 12px; font-size: 1rem; transition: border-color 0.2s;
+        }
+        .btn-secondary:hover { border-color: var(--accent); }
+        .hero-visual { text-align: center; }
+        .hero-visual img {
+            width: 100%; max-width: 340px; border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color); background-color: var(--bg-card);
+        }
+        section { padding: 4.5rem 1.5rem; }
+        .section-alt {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; max-width: 680px; margin: 0 auto 3.5rem auto; }
+        .section-header h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+        .section-header p { color: var(--text-secondary); font-size: 1.05rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+        .feature-card {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 18px; padding: 1.75rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-4px); border-color: rgba(45, 212, 191, 0.35); }
+        .feature-icon { font-size: 2rem; margin-bottom: 0.85rem; }
+        .feature-card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-secondary); }
+        .screenshots-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem; justify-items: center;
+        }
+        .screenshots-grid img {
+            width: 100%; max-width: 260px; border-radius: 18px;
+            border: 1px solid var(--border-color); background-color: var(--bg-card);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .about-box {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 2.5rem; display: grid;
+            grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center;
+        }
+        .about-info h2 { font-size: 1.85rem; margin-bottom: 0.75rem; }
+        .about-info p { color: var(--text-secondary); margin-bottom: 1rem; }
+        .about-info .tagline { color: var(--accent-sage); font-weight: 600; }
+        .credits-list {
+            list-style: none; display: flex; flex-direction: column; gap: 0.7rem;
+            color: var(--text-secondary); font-size: 0.95rem;
+        }
+        .credits-list li strong { color: var(--text-primary); }
+        .support-box {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 2.5rem; display: grid;
+            grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center;
+        }
+        .support-info h2 { font-size: 1.85rem; margin-bottom: 0.75rem; }
+        .support-info p { color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .support-list {
+            list-style: none; display: flex; flex-direction: column; gap: 0.7rem;
+            color: var(--text-secondary); font-size: 0.95rem;
+        }
+        .support-list li strong { color: var(--text-primary); }
+        .contact-card {
+            background-color: var(--bg-primary); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 1.75rem; text-align: center;
+        }
+        .contact-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .contact-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .email-pill {
+            display: inline-block; background-color: rgba(45, 212, 191, 0.12); color: var(--accent);
+            border: 1px solid rgba(45, 212, 191, 0.3); padding: 0.65rem 1.1rem; border-radius: 10px;
+            font-weight: 600; font-size: 0.95rem; word-break: break-all; transition: background-color 0.2s;
+        }
+        .email-pill:hover { background-color: rgba(45, 212, 191, 0.22); }
+        footer {
+            border-top: 1px solid var(--border-color); padding: 2.5rem 1.5rem;
+            text-align: center; color: var(--text-secondary); font-size: 0.9rem;
+        }
+        footer .footer-links {
+            margin-bottom: 0.75rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+        }
+        @media (max-width: 820px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding: 3rem 1.5rem; }
+            .hero h1 { font-size: 2.15rem; }
+            .cta-group { justify-content: center; }
+            .about-box, .support-box { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#top" class="brand">
+                <img src="img/world_time_pal_icon.png" alt="World Time Pal App Icon">
+                <span>World Time Pal</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#screenshots">Screenshots</a>
+                <a href="#about">About</a>
+                <a href="world_time_pal_privacy_policy.html">Privacy Policy</a>
+                <span class="nav-soon">Coming Soon</span>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge">🕑 Time Together, Anywhere</span>
+                <h1>World Time Pal</h1>
+                <p>
+                    A simple, powerful time-zone companion. Compare local times across cities,
+                    select and compare time ranges across time zones, then copy or share the
+                    details — so finding a time that works for everyone takes just a few taps.
+                </p>
+                <div class="cta-group">
+                    <span class="btn-disabled" aria-disabled="true">Coming Soon on Google Play</span>
+                    <span class="btn-disabled" aria-disabled="true">Coming Soon on the App Store</span>
+                    <a href="#features" class="btn-secondary">Explore Features</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="img/world_time_pal_01.png" alt="World Time Pal app preview on iPhone">
+            </div>
+        </section>
+
+        <section id="features" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Features</h2>
+                    <p>Everything you need to coordinate across cities, right on your device.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Compare Local Times</h3>
+                        <p>Compare local times across cities on one shared timeline, with the current time and date for every place you add.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⏱️</div>
+                        <h3>Select a Time Range</h3>
+                        <p>Select and compare time ranges across time zones to find a window that works for everyone.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📋</div>
+                        <h3>Copy or Share</h3>
+                        <p>Copy or share time range details in a clear, ready-to-send format for each city in your list.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screenshots">
+            <div class="container">
+                <div class="section-header">
+                    <h2>World Time Pal on iPhone</h2>
+                    <p>A closer look at the app in action.</p>
+                </div>
+                <div class="screenshots-grid">
+                    <img src="img/world_time_pal_01.png" alt="World Time Pal iPhone screenshot 1 of 5" loading="lazy">
+                    <img src="img/world_time_pal_02.png" alt="World Time Pal iPhone screenshot 2 of 5" loading="lazy">
+                    <img src="img/world_time_pal_03.png" alt="World Time Pal iPhone screenshot 3 of 5" loading="lazy">
+                    <img src="img/world_time_pal_04.png" alt="World Time Pal iPhone screenshot 4 of 5" loading="lazy">
+                    <img src="img/world_time_pal_05.png" alt="World Time Pal iPhone screenshot 5 of 5" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-alt">
+            <div class="container">
+                <div class="about-box">
+                    <div class="about-info">
+                        <h2>About World Time Pal</h2>
+                        <p class="tagline">Time Together, Anywhere</p>
+                        <p>
+                            World Time Pal is built for the moments when people are in different
+                            places but need the same moment in time. Keep your cities side by side,
+                            mark the hours you want to meet, and pass the details along — all from
+                            a clean, lightweight app for iOS and Android.
+                        </p>
+                        <p>
+                            Your saved cities and preferences stay on your device. City data and
+                            time-zone rules can be updated without waiting for a new app release.
+                        </p>
+                    </div>
+                    <ul class="credits-list">
+                        <li><strong>Credits</strong></li>
+                        <li><a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> — adapted city data</li>
+                        <li><a href="https://www.unicode.org/license.txt" target="_blank" rel="noopener">Unicode CLDR</a> — Unicode License</li>
+                        <li><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 license</a></li>
+                        <li><strong>Wallpaper sources</strong> — CC0 1.0 or public domain</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="support">
+            <div class="container">
+                <div class="support-box">
+                    <div class="support-info">
+                        <h2>App Support &amp; Feedback</h2>
+                        <p>
+                            Need help with World Time Pal, found a time-zone that looks wrong, or
+                            have an idea for the next feature? We'd love to hear from you.
+                        </p>
+                        <ul class="support-list">
+                            <li><strong>Developer:</strong> Jurassic Lab</li>
+                            <li><strong>Platform:</strong> Android &amp; iOS</li>
+                            <li><strong>Response Time:</strong> Typically within 1–2 business days</li>
+                            <li><strong>Bug Reports:</strong> Please include your device model, OS version, and the cities involved.</li>
+                        </ul>
+                    </div>
+                    <div class="contact-card">
+                        <h3>Contact Technical Support</h3>
+                        <p>Send us an email anytime for support, questions, or feedback:</p>
+                        <a href="mailto:jurassiclab2000@gmail.com?subject=World%20Time%20Pal%20Support%20Inquiry" class="email-pill">
+                            jurassiclab2000@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <span>Google Play (Coming Soon)</span>
+                <span>App Store (Coming Soon)</span>
+                <a href="mailto:jurassiclab2000@gmail.com">Support Email</a>
+                <a href="world_time_pal_privacy_policy.html">Privacy Policy</a>
+                <a href="index.html">All Apps</a>
+            </div>
+            <p>&copy; 2026 Jurassic Lab. All rights reserved. World Time Pal.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
