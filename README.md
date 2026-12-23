@@ -48,3 +48,5 @@
 * [World Time Pal Privacy Policy](https://jurassiclab2000-pixel.github.io/world_time_pal_privacy_policy.html)
 * [World Time Pal Overview](https://jurassiclab2000-pixel.github.io/world_time_pal.html)
 
+### QR Lens
+* [QR Lens Privacy Policy](https://jurassiclab2000-pixel.github.io/qrlens_privacy_policy.html)
