@@ -50,3 +50,4 @@
 
 ### QR Lens
 * [QR Lens Privacy Policy](https://jurassiclab2000-pixel.github.io/qrlens_privacy_policy.html)
+* [QR Lens Privacy Overview](https://jurassiclab2000-pixel.github.io/qrlens.html)
