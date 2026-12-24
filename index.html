@@ -292,6 +292,84 @@
     }
     .app-card:hover::after { opacity: 1; }
 
+    /* ── SUPPORT ── */
+    .support-section {
+      margin-top: 48px;
+    }
+    .support-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .support-info h2 {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .support-info p {
+      font-size: .92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .support-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    .support-list li strong {
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: .82rem;
+    }
+    .contact-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+    }
+    .contact-card h3 {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .contact-card p {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+    .email-pill {
+      display: inline-block;
+      background: rgba(88,166,255,.10);
+      color: var(--accent);
+      border: 1px solid rgba(88,166,255,.35);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: .85rem;
+      font-weight: 600;
+      word-break: break-all;
+      transition: background .2s, border-color .2s;
+    }
+    .email-pill:hover {
+      background: rgba(88,166,255,.18);
+      border-color: var(--accent);
+    }
+
     /* ── FOOTER ── */
     footer {
       text-align: center;
@@ -305,6 +383,9 @@
     footer a:hover { text-decoration: underline; }
     .footer-inner { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
 
+    @media (max-width: 760px) {
+      .support-box { grid-template-columns: 1fr; padding: 24px; }
+    }
     @media (max-width: 480px) {
       header { padding: 52px 20px 44px; }
       .apps-grid { grid-template-columns: 1fr; }
@@ -652,6 +733,31 @@
     </div>
 
   </div>
+
+  <section id="support" class="support-section">
+    <div class="support-box">
+      <div class="support-info">
+        <h2>App Support &amp; Feedback</h2>
+        <p>
+          Need help with any Jurassic Lab app, found a bug, or have an idea for a new feature?
+          We'd love to hear from you.
+        </p>
+        <ul class="support-list">
+          <li><strong>Developer:</strong> Jurassic Lab</li>
+          <li><strong>Platform:</strong> Android &amp; iOS</li>
+          <li><strong>Response Time:</strong> Typically within 1–2 business days</li>
+          <li><strong>Bug Reports:</strong> Please include the app name, your device model, and OS version.</li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <h3>Contact Technical Support</h3>
+        <p>Send us an email anytime for support, questions, or feedback:</p>
+        <a href="mailto:jurassiclab2000@gmail.com?subject=Jurassic%20Lab%20App%20Support%20Inquiry" class="email-pill">
+          jurassiclab2000@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
