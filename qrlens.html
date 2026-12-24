@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Lens: Scan QR Codes Safely</title>
+    <meta name="description" content="Check before you open. Inspect QR codes and barcodes locally on your device — uncover real domains, spot phishing tricks, check domain age, and verify WiFi or payment codes with QR Lens.">
+    <style>
+        :root {
+            --bg-primary: #0b141f;
+            --bg-secondary: #111d2b;
+            --bg-card: #172635;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #34d399;
+            --accent-soft: #a7f3d0;
+            --accent-hover: #10b981;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        header {
+            background-color: rgba(11, 20, 31, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-container {
+            max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 0.75rem;
+            font-size: 1.25rem; font-weight: 700; color: var(--text-primary);
+        }
+        .brand img {
+            width: 38px; height: 38px; border-radius: 10px;
+            object-fit: cover; background-color: var(--bg-card);
+        }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a, .nav-links span {
+            color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links .nav-soon { opacity: 0.6; cursor: default; }
+        .hero {
+            max-width: 1100px; margin: 0 auto; padding: 4.5rem 1.5rem;
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
+        }
+        .badge {
+            display: inline-block; background: rgba(52, 211, 153, 0.12); color: var(--accent);
+            padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 1rem; border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+        .hero h1 {
+            font-size: 2.75rem; line-height: 1.2; margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a7f3d0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem; }
+        .cta-group { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+        .btn-disabled {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background-color: var(--bg-card); color: var(--text-secondary);
+            border: 1px dashed rgba(148, 163, 184, 0.5); font-weight: 600;
+            padding: 0.85rem 1.6rem; border-radius: 12px; font-size: 1rem;
+            cursor: default; user-select: none;
+        }
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background-color: var(--bg-card); color: var(--text-primary);
+            border: 1px solid var(--border-color); font-weight: 600;
+            padding: 0.85rem 1.4rem; border-radius: 12px; font-size: 1rem; transition: border-color 0.2s;
+        }
+        .btn-secondary:hover { border-color: var(--accent); }
+        .hero-visual { text-align: center; }
+        .hero-visual img {
+            width: 100%; max-width: 340px; border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color); background-color: var(--bg-card);
+        }
+        section { padding: 4.5rem 1.5rem; }
+        .section-alt {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; max-width: 680px; margin: 0 auto 3.5rem auto; }
+        .section-header h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+        .section-header p { color: var(--text-secondary); font-size: 1.05rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .feature-card {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 18px; padding: 1.75rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-4px); border-color: rgba(52, 211, 153, 0.35); }
+        .feature-icon { font-size: 2rem; margin-bottom: 0.85rem; }
+        .feature-card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-secondary); }
+        .screenshots-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem; justify-items: center;
+        }
+        .screenshots-grid img {
+            width: 100%; max-width: 260px; border-radius: 18px;
+            border: 1px solid var(--border-color); background-color: var(--bg-card);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .about-box {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 2.5rem; display: grid;
+            grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center;
+        }
+        .about-info h2 { font-size: 1.85rem; margin-bottom: 0.75rem; }
+        .about-info p { color: var(--text-secondary); margin-bottom: 1rem; }
+        .about-info .tagline { color: var(--accent-soft); font-weight: 600; }
+        .privacy-list {
+            list-style: none; display: flex; flex-direction: column; gap: 0.75rem;
+            color: var(--text-secondary); font-size: 0.95rem;
+        }
+        .privacy-list li strong { color: var(--text-primary); }
+        .support-box {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 2.5rem; display: grid;
+            grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center;
+        }
+        .support-info h2 { font-size: 1.85rem; margin-bottom: 0.75rem; }
+        .support-info p { color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .support-list {
+            list-style: none; display: flex; flex-direction: column; gap: 0.7rem;
+            color: var(--text-secondary); font-size: 0.95rem;
+        }
+        .support-list li strong { color: var(--text-primary); }
+        .contact-card {
+            background-color: var(--bg-primary); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 1.75rem; text-align: center;
+        }
+        .contact-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .contact-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .email-pill {
+            display: inline-block; background-color: rgba(52, 211, 153, 0.12); color: var(--accent);
+            border: 1px solid rgba(52, 211, 153, 0.3); padding: 0.65rem 1.1rem; border-radius: 10px;
+            font-weight: 600; font-size: 0.95rem; word-break: break-all; transition: background-color 0.2s;
+        }
+        .email-pill:hover { background-color: rgba(52, 211, 153, 0.22); }
+        footer {
+            border-top: 1px solid var(--border-color); padding: 2.5rem 1.5rem;
+            text-align: center; color: var(--text-secondary); font-size: 0.9rem;
+        }
+        footer .footer-links {
+            margin-bottom: 0.75rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+        }
+        @media (max-width: 820px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding: 3rem 1.5rem; }
+            .hero h1 { font-size: 2.15rem; }
+            .cta-group { justify-content: center; }
+            .about-box, .support-box { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#top" class="brand">
+                <img src="img/qrlens_icon.png" alt="QR Lens App Icon">
+                <span>QR Lens</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#screenshots">Screenshots</a>
+                <a href="#about">Privacy</a>
+                <a href="qrlens_privacy_policy.html">Privacy Policy</a>
+                <span class="nav-soon">Coming Soon</span>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge">🛡️ Check Before You Open</span>
+                <h1>QR Lens</h1>
+                <p>
+                    A privacy-first QR code and barcode security inspector. Uncover the real domain,
+                    spot phishing tricks and dangerous schemes, check domain registration age, and
+                    verify WiFi or payment codes locally on your device before opening anything.
+                </p>
+                <div class="cta-group">
+                    <span class="btn-disabled" aria-disabled="true">Coming Soon on Google Play</span>
+                    <span class="btn-disabled" aria-disabled="true">Coming Soon on the App Store</span>
+                    <a href="#features" class="btn-secondary">Explore Features</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="img/qrlens_01.png" alt="QR Lens app preview on iPhone">
+            </div>
+        </section>
+
+        <section id="features" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Features</h2>
+                    <p>Every QR code is inspected locally before a browser or external app ever opens.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>URL &amp; Phishing Checks</h3>
+                        <p>Detects dangerous URI schemes, <code>@</code> authority spoofing, homograph and Punycode domains, hidden control characters, URL shorteners, and brand impersonation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Domain Age via RDAP</h3>
+                        <p>Checks when a scanned website's domain was registered using only the registrable domain — never sending full URLs, paths, or personal data.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>WiFi, Payments &amp; More</h3>
+                        <p>Inspects WiFi credentials and encryption strength, payment codes with payee details, 2FA/OTP secrets, SMS, phone numbers, emails, and custom app links.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📷</div>
+                        <h3>Camera, Photos &amp; Paste</h3>
+                        <p>Scan live with your camera, pick an existing image or screenshot from your library, or paste any link or raw text directly for inspection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🕘</div>
+                        <h3>Local Scan History</h3>
+                        <p>Search past scans fast right on your device, or disable history saving and clear records anytime with one tap.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Offline-Ready Privacy</h3>
+                        <p>Camera frames and selected photos never leave your phone. Turn off Auto Domain Age Lookup in Settings for 100% offline inspection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screenshots">
+            <div class="container">
+                <div class="section-header">
+                    <h2>QR Lens on iPhone</h2>
+                    <p>See the real destination, security report, scan history, and controls.</p>
+                </div>
+                <div class="screenshots-grid">
+                    <img src="img/qrlens_01.png" alt="QR Lens camera scanner on iPhone" loading="lazy">
+                    <img src="img/qrlens_02.png" alt="QR Lens security report showing domain and checks" loading="lazy">
+                    <img src="img/qrlens_03.png" alt="QR Lens searchable scan history" loading="lazy">
+                    <img src="img/qrlens_04.png" alt="QR Lens settings for themes, language, and security" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-alt">
+            <div class="container">
+                <div class="about-box">
+                    <div class="about-info">
+                        <h2>About QR Lens</h2>
+                        <p class="tagline">Scan QR codes safely. Check before you open.</p>
+                        <p>
+                            QR codes hide their destination until you scan them. QR Lens puts a clear
+                            security report between scanning and opening — showing the registrable domain,
+                            flagging deceptive URL tricks, and warning on risky links or weak WiFi.
+                        </p>
+                        <p>
+                            Customize your experience with multiple light and dark themes, language
+                            options, one-handed zoom, and haptic or audio feedback.
+                        </p>
+                    </div>
+                    <ul class="privacy-list">
+                        <li><strong>Privacy Guarantees</strong></li>
+                        <li><strong>On-device scanning:</strong> Camera frames and selected images never leave your device.</li>
+                        <li><strong>Minimal RDAP lookup:</strong> Optional domain age checks send only the registrable domain.</li>
+                        <li><strong>Local history only:</strong> Stored only on your device (up to 200 items), toggleable anytime.</li>
+                        <li><strong>No accounts required:</strong> Zero sign-ups, zero tracking SDKs. <a href="qrlens_privacy_policy.html">Read Privacy Policy →</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="support">
+            <div class="container">
+                <div class="support-box">
+                    <div class="support-info">
+                        <h2>App Support &amp; Feedback</h2>
+                        <p>
+                            Have a question about QR Lens, want to report a suspicious QR pattern, or
+                            have an idea for the next release? We'd love to hear from you.
+                        </p>
+                        <ul class="support-list">
+                            <li><strong>Developer:</strong> Jurassic Lab</li>
+                            <li><strong>Platform:</strong> Android &amp; iOS</li>
+                            <li><strong>Response Time:</strong> Typically within 1–2 business days</li>
+                            <li><strong>Bug Reports:</strong> Please include your device model and OS version.</li>
+                        </ul>
+                    </div>
+                    <div class="contact-card">
+                        <h3>Contact Technical Support</h3>
+                        <p>Send us an email anytime for support, questions, or feedback:</p>
+                        <a href="mailto:jurassiclab2000@gmail.com?subject=QR%20Lens%20Support%20Inquiry" class="email-pill">
+                            jurassiclab2000@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <span>Google Play (Coming Soon)</span>
+                <span>App Store (Coming Soon)</span>
+                <a href="mailto:jurassiclab2000@gmail.com">Support Email</a>
+                <a href="qrlens_privacy_policy.html">Privacy Policy</a>
+                <a href="index.html">All Apps</a>
+            </div>
+            <p>&copy; 2026 Jurassic Lab. All rights reserved. QR Lens.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
