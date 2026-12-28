@@ -1,772 +1,530 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5997024091638738"
-     crossorigin="anonymous"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jurassic Lab – Mobile Apps</title>
-  <meta name="description" content="Jurassic Lab crafts simple and powerful mobile apps for developers, power users, and curious minds." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg:       #0d1117;
-      --surface:  #161b22;
-      --surface2: #1c2128;
-      --border:   #21262d;
-      --accent:   #58a6ff;
-      --green:    #3fb950;
-      --orange:   #f0883e;
-      --purple:   #bc8cff;
-      --pink:     #f778ba;
-      --yellow:   #e3b341;
-      --text:     #e6edf3;
-      --muted:    #8b949e;
-      --mono:     'IBM Plex Mono', monospace;
-      --sans:     'IBM Plex Sans', sans-serif;
-      --radius:   12px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    /* ── HEADER ── */
-    header {
-      padding: 72px 24px 64px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .header-cover {
-      position: absolute;
-      inset: 0;
-      background-image: url('img/jurassic-lab-cover.png');
-      background-size: cover;
-      background-position: center top;
-      opacity: .18;
-      pointer-events: none;
-    }
-    header::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to bottom, transparent 40%, var(--bg) 100%),
-        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(88,166,255,.10) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    header > *:not(.header-cover) { position: relative; z-index: 1; }
-    .lab-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .lab-logo-img {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      display: block;
-      filter: drop-shadow(0 0 12px rgba(88,200,180,.35));
-    }
-    .lab-name {
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-    header h1 {
-      font-family: var(--mono);
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 600;
-      letter-spacing: -.02em;
-      line-height: 1.2;
-      color: var(--text);
-    }
-    header h1 em {
-      font-style: normal;
-      color: var(--accent);
-    }
-    header p {
-      margin: 16px auto 0;
-      max-width: 480px;
-      color: var(--muted);
-      font-size: .95rem;
-      font-weight: 300;
-    }
-
-    /* ── GRID ── */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px 80px;
-    }
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    /* ── APP CARD ── */
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color .2s, transform .2s, box-shadow .2s;
-      position: relative;
-    }
-    .app-card:hover {
-      border-color: var(--card-accent, var(--accent));
-      transform: translateY(-3px);
-      box-shadow: 0 8px 32px rgba(0,0,0,.35);
-    }
-    .card-top {
-      padding: 24px 24px 20px;
-      flex: 1;
-    }
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .app-icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-    }
-    .app-icon-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .card-title-group { min-width: 0; }
-    .card-title {
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .card-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: .68rem;
-      letter-spacing: .07em;
-      padding: 2px 7px;
-      border-radius: 3px;
-      border: 1px solid;
-      margin-top: 4px;
-      color: var(--card-accent, var(--accent));
-      border-color: var(--card-accent, var(--accent));
-      background: rgba(88,166,255,.06);
-    }
-    .card-desc {
-      font-size: .875rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .card-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
-    }
-    .pill {
-      font-family: var(--mono);
-      font-size: .7rem;
-      padding: 3px 9px;
-      border-radius: 20px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      letter-spacing: .03em;
-    }
-
-    /* ── CARD FOOTER ── */
-    .card-footer {
-      border-top: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .btn-guide {
-      flex: 1;
-      text-align: center;
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: .75rem;
-      color: var(--muted);
-      background: transparent;
-      transition: border-color .2s, color .2s, background .2s;
-      letter-spacing: .04em;
-    }
-    .btn-guide:hover {
-      border-color: var(--card-accent, var(--accent));
-      color: var(--card-accent, var(--accent));
-      background: rgba(88,166,255,.06);
-    }
-    .btn-play {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-family: var(--mono);
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      background: var(--card-accent, var(--accent));
-      color: #0d1117;
-      transition: opacity .2s;
-      white-space: nowrap;
-    }
-    .btn-play:hover { opacity: .82; }
-    .btn-play svg { flex-shrink: 0; }
-    .btn-appstore {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-      transition: opacity .2s;
-    }
-    .btn-appstore img { display: block; width: 130px; max-width: 100%; height: auto; }
-    .btn-appstore:hover { opacity: .82; }
-    .btn-soon {
-      flex-shrink: 0;
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px dashed var(--border);
-      font-family: var(--mono);
-      font-size: .75rem;
-      color: var(--muted);
-      letter-spacing: .04em;
-      opacity: .75;
-      cursor: default;
-      user-select: none;
-      white-space: nowrap;
-    }
-    .card-footer.has-two-stores { flex-wrap: wrap; }
-    .card-footer.has-two-stores .btn-guide { flex: 1 1 100%; }
-    .card-footer.has-two-stores .btn-play,
-    .card-footer.has-two-stores .btn-appstore { flex: 1 1 0; justify-content: center; }
-
-    /* ── ACCENT BAR on hover ── */
-    .app-card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--card-accent, var(--accent));
-      opacity: 0;
-      transition: opacity .2s;
-    }
-    .app-card:hover::after { opacity: 1; }
-
-    /* ── SUPPORT ── */
-    .support-section {
-      margin-top: 48px;
-    }
-    .support-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .support-info h2 {
-      font-family: var(--mono);
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .support-info p {
-      font-size: .92rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.65;
-    }
-    .support-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: var(--muted);
-      font-size: .875rem;
-    }
-    .support-list li strong {
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: .82rem;
-    }
-    .contact-card {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      text-align: center;
-    }
-    .contact-card h3 {
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .contact-card p {
-      font-size: .85rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.55;
-    }
-    .email-pill {
-      display: inline-block;
-      background: rgba(88,166,255,.10);
-      color: var(--accent);
-      border: 1px solid rgba(88,166,255,.35);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-family: var(--mono);
-      font-size: .85rem;
-      font-weight: 600;
-      word-break: break-all;
-      transition: background .2s, border-color .2s;
-    }
-    .email-pill:hover {
-      background: rgba(88,166,255,.18);
-      border-color: var(--accent);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 32px 24px 48px;
-      border-top: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: .75rem;
-      color: var(--muted);
-    }
-    footer a { color: var(--accent); }
-    footer a:hover { text-decoration: underline; }
-    .footer-inner { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
-
-    @media (max-width: 760px) {
-      .support-box { grid-template-columns: 1fr; padding: 24px; }
-    }
-    @media (max-width: 480px) {
-      header { padding: 52px 20px 44px; }
-      .apps-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurassic Lab – Mobile Apps</title>
+<meta name="description" content="Discover mobile apps from Jurassic Lab, including GaiaScout, MathAge and CopyMe.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5997024091638738" crossorigin="anonymous"></script>
+<style>
+:root {
+  color-scheme:light;
+  --bg:#f5f6f8;
+  --panel:#fff;
+  --ink:#18202c;
+  --muted:#586576;
+  --line:#dce1e7;
+  --accent:#087b68;
+  --nav:rgba(245,246,248,.96);
+  --soft:#e9edf2;
+  --shadow:0 16px 36px #22334b12;
+}
+* {
+  box-sizing:border-box;
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:92px;
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  transition:background .2s,color .2s;
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+button {
+  font:inherit;
+}
+a:focus-visible,button:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:4px;
+}
+.wrap {
+  width:min(1180px,calc(100% - 64px));
+  margin:auto;
+}
+nav {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:var(--nav);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+.nav-inner {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:750;
+  letter-spacing:-.045em;
+  font-size:1.25rem;
+  white-space:nowrap;
+}
+.brand img {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--muted);
+}
+.nav-links a:hover,.text-link:hover {
+  color:var(--accent);
+}
+.hero {
+  position:relative;
+  padding:57px 0 32px;
+  overflow:hidden;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 88% 0%,#2a827337,transparent 48%);
+}
+.hero .wrap {
+  position:relative;
+}
+.eyebrow {
+  color:var(--accent);
+  font-size:.73rem;
+  font-weight:750;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.eyebrow:before {
+  content:"";
+  width:22px;
+  height:2px;
+  background:currentColor;
+}
+.hero h1 {
+  font-size:clamp(2.4rem,5.8vw,4.65rem);
+  line-height:1.03;
+  letter-spacing:-.065em;
+  margin:12px 0 12px;
+  font-weight:760;
+}
+.hero p {
+  margin:0;
+  color:var(--muted);
+  font-size:clamp(1rem,1.7vw,1.2rem);
+  max-width:650px;
+}
+.section-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 18px;
+}
+.section-head h2,.support h2 {
+  font-size:clamp(1.55rem,3vw,2.15rem);
+  letter-spacing:-.045em;
+  line-height:1.15;
+  margin:0;
+}
+.section-head span {
+  font-size:.85rem;
+  color:var(--muted);
+}
+.featured-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.feature {
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--panel);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  transition:transform .2s;
+}
+.feature:hover {
+  transform:translateY(-3px);
+}
+.art {
+  height:174px;
+  position:relative;
+  overflow:hidden;
+  background:var(--art);
+  display:grid;
+  place-items:center;
+}
+.art svg {
+  width:100%;
+  height:100%;
+  display:block;
+}
+.feature-body {
+  padding:21px 22px 22px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.identity {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.icon {
+  width:47px;
+  height:47px;
+  border-radius:12px;
+  object-fit:cover;
+  flex:none;
+  box-shadow:0 2px 8px #0002;
+}
+.math-icon {
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#f8c34d,#e77c23);
+  color:#472800;
+  font-size:29px;
+  font-weight:750;
+}
+.category {
+  font-size:.71rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:700;
+  color:var(--muted);
+}
+.identity h3 {
+  margin:0;
+  font-size:1.45rem;
+  line-height:1.2;
+  letter-spacing:-.045em;
+}
+.feature-body p {
+  color:var(--muted);
+  font-size:.94rem;
+  margin:14px 0 20px;
+  flex:1;
+}
+.actions {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.primary {
+  background:var(--ink);
+  color:var(--bg);
+  border-radius:10px;
+  padding:9px 13px;
+  font-weight:700;
+  font-size:.86rem;
+}
+.text-link {
+  font-size:.85rem;
+  font-weight:650;
+  color:var(--muted);
+  padding:7px 3px;
+}
+.primary:hover {
+  opacity:.85;
+}
+section.secondary {
+  margin-top:48px;
+}
+.mini-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.mini {
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:15px;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+}
+.mini .icon {
+  width:43px;
+  height:43px;
+}
+.mini-info {
+  flex:1;
+  min-width:0;
+}
+.mini h3 {
+  margin:0;
+  font-size:1rem;
+  letter-spacing:-.025em;
+}
+.mini p {
+  margin:1px 0 0;
+  color:var(--muted);
+  font-size:.8rem;
+}
+.status {
+  color:var(--accent);
+  background:var(--soft);
+  border-radius:20px;
+  padding:4px 9px;
+  font-size:.7rem;
+  font-weight:700;
+  white-space:nowrap;
+}
+.support {
+  margin:48px 0 36px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:20px;
+  padding:26px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:25px;
+  align-items:center;
+}
+.support p,.support li {
+  color:var(--muted);
+  font-size:.9rem;
+}
+.support ul {
+  padding-left:19px;
+  margin-bottom:0;
+}
+.contact {
+  background:var(--soft);
+  border-radius:14px;
+  padding:20px;
+}
+.contact h3 {
+  margin:0;
+}
+.contact a {
+  font-size:.9rem;
+  color:var(--accent);
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+footer {
+  border-top:1px solid var(--line);
+  padding:22px 0;
+  color:var(--muted);
+  font-size:.8rem;
+}
+footer .wrap {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+@media(max-width:850px) {
+  .nav-links {
+    gap:12px;
+  }
+  .wrap {
+    width:calc(100% - 40px);
+  }
+  .featured-grid {
+    gap:12px;
+  }
+  .feature-body {
+    padding:15px;
+  }
+  .art {
+    height:140px;
+  }
+  .identity h3 {
+    font-size:1.15rem;
+  }
+  .nav-inner {
+    gap:10px;
+  }
+}
+@media(max-width:680px) {
+  .nav-inner {
+    padding:10px 0;
+    flex-wrap:wrap;
+  }
+  .nav-links {
+    order:3;
+    width:100%;
+    justify-content:flex-start;
+    font-size:.82rem;
+  }
+  .brand img {
+    width:32px;
+    height:32px;
+  }
+  .hero {
+    padding:36px 0 24px;
+  }
+  .featured-grid,.mini-grid,.support {
+    grid-template-columns:1fr;
+  }
+  .art {
+    height:165px;
+  }
+  .feature-body {
+    padding:18px;
+  }
+  .identity h3 {
+    font-size:1.4rem;
+  }
+  .section-head span {
+    display:none;
+  }
+  .support {
+    padding:20px;
+  }
+  .mini {
+    padding:13px;
+  }
+  section.secondary {
+    margin-top:32px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+/* Light homepage */
+:root {
+  color-scheme:light;
+  --bg:#f5f6f8;
+  --panel:#fff;
+  --ink:#18202c;
+  --muted:#586576;
+  --line:#dce1e7;
+  --accent:#087b68;
+  --nav:rgba(245,246,248,.96);
+  --soft:#e9edf2;
+  --shadow:0 16px 36px #22334b12;
+}
+.hero:before {
+  background:radial-gradient(ellipse at 88% 0%,#c5e9dc88,transparent 48%);
+}
+.math-icon {
+  position:relative;
+  overflow:hidden;
+}
+.math-icon img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.more-card {
+  align-items:flex-start;
+}
+.mini-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px 14px;
+  margin-top:8px;
+}
+.mini-actions a {
+  font-size:.79rem;
+  font-weight:650;
+  color:var(--accent);
+}
+.mini-actions a:hover {
+  text-decoration:underline;
+}
+@media(max-width:680px) {
+  .nav-links {
+    order:initial;
+    width:auto;
+    flex-wrap:wrap;
+  }
+  .nav-inner {
+    justify-content:space-between;
+  }
+  .nav-links {
+    gap:10px;
+  }
+}
+</style>
 </head>
 <body>
+<nav aria-label="Main navigation"><div class="wrap nav-inner">
+<a class="brand" href="#top"><img src="img/jurassic-lab-avatar-small.png" alt="">Jurassic Lab</a>
+<div class="nav-links"><a href="#featured">Featured</a><a href="#apps">More Apps</a><a href="#upcoming">Coming Soon</a><a href="#support">Support</a></div>
 
-<header>
-  <div class="header-cover" aria-hidden="true"></div>
-  <div class="lab-logo">
-    <img class="lab-logo-img" src="img/jurassic-lab-avatar-small.png" alt="Jurassic Lab logo" />
-    <span class="lab-name">Jurassic Lab</span>
-  </div>
-  <h1>Simple. Powerful.<br><em>Mobile Apps.</em></h1>
-  <p>Crafting tools for developers, power users, and curious minds — lightweight, privacy-first, no fluff.</p>
-</header>
-
-<main>
-  <div class="apps-grid">
-
-    <!-- QR Lens -->
-    <div class="app-card" style="--card-accent: #34d399;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="img/qrlens_icon.png"
-              alt="QR Lens icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='🛡️'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">QR Lens</div>
-            <span class="card-tag" style="--card-accent:#34d399; background:rgba(52,211,153,.06);">Security · QR Inspector</span>
-          </div>
-        </div>
-        <p class="card-desc">Scan QR codes safely. Check the real domain, spot phishing tricks, verify WiFi or payment codes, and inspect domain age before opening.</p>
-        <div class="card-pills">
-          <span class="pill">Phishing Checks</span>
-          <span class="pill">Domain Age</span>
-          <span class="pill">On-Device</span>
-          <span class="pill">iOS &amp; Android</span>
-        </div>
-      </div>
-      <div class="card-footer">
-        <a class="btn-guide" href="qrlens.html">Learn More →</a>
-        <span class="btn-soon" aria-label="Coming soon on Google Play and the App Store">Coming Soon</span>
-      </div>
-    </div>
-
-    <!-- World Time Pal -->
-    <div class="app-card" style="--card-accent: #2dd4bf;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="img/world_time_pal_icon.png"
-              alt="World Time Pal icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='🕑'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">World Time Pal</div>
-            <span class="card-tag" style="--card-accent:#2dd4bf; background:rgba(45,212,191,.06);">Time · Time Zones</span>
-          </div>
-        </div>
-        <p class="card-desc">Compare local times across cities, select and compare time ranges across time zones, then copy or share the details. Time together, anywhere.</p>
-        <div class="card-pills">
-          <span class="pill">Multi-City Timeline</span>
-          <span class="pill">Time Range Picker</span>
-          <span class="pill">Copy &amp; Share</span>
-          <span class="pill">iOS version in review</span>
-        </div>
-      </div>
-      <div class="card-footer">
-        <a class="btn-guide" href="world_time_pal.html">Learn More →</a>
-        <span class="btn-soon" aria-label="Coming soon on Google Play and the App Store">Coming Soon</span>
-      </div>
-    </div>
-
-    <!-- CopyMe -->
-    <div class="app-card" style="--card-accent: #58a6ff;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img src="img/copyme_icon.png" alt="CopyMe icon" onerror="this.style.display='none'; this.parentElement.textContent='🗣️'" />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">CopyMe</div>
-            <span class="card-tag">Language · Speaking</span>
-          </div>
-        </div>
-        <p class="card-desc">Build natural English speaking fluency and listening rhythm with shadowing practice.</p>
-        <div class="card-pills">
-          <span class="pill">English Shadowing</span>
-          <span class="pill">Speaking Practice</span>
-          <span class="pill">iOS &amp; Android</span>
-        </div>
-      </div>
-      <div class="card-footer">
-        <a class="btn-guide" href="copyme.html">Learn More →</a>
-        <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.jurassiclab.copyme" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
-          Google Play
-        </a>
-      </div>
-    </div>
-
-    <!-- GaiaScout -->
-    <div class="app-card" style="--card-accent: #3fb950;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img src="img/gaiascout_icon.png" alt="GaiaScout icon" onerror="this.style.display='none'; this.parentElement.textContent='🌍'" />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">GaiaScout</div>
-            <span class="card-tag" style="--card-accent:#3fb950; background:rgba(63,185,80,.06);">Nature · Live Cams</span>
-          </div>
-        </div>
-        <p class="card-desc">Explore live camera streams from around the globe — wildlife, landscapes, oceans, cities, and space.</p>
-        <div class="card-pills">
-          <span class="pill">Wildlife &amp; Nature</span>
-          <span class="pill">Live Cameras</span>
-          <span class="pill">iOS &amp; Android</span>
-        </div>
-      </div>
-      <div class="card-footer has-two-stores">
-        <a class="btn-guide" href="gaiascout.html">Learn More →</a>
-        <a class="btn-play" style="background:#3fb950;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.gaiascout" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5l-2.82 2.82L5.22.46z"/></svg>
-          Google Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6843919877" target="_blank" rel="noopener" aria-label="Download GaiaScout on the App Store">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
-        </a>
-      </div>
-    </div>
-
-    <!-- Outfit Memory -->
-    <div class="app-card" style="--card-accent: #f778ba;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="img/outfitmemory-icon.png"
-              alt="Outfit Memory icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='👗'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">Outfit Memory</div>
-            <span class="card-tag" style="--card-accent:#f778ba; background:rgba(247,119,186,.06);">Lifestyle · Fashion</span>
-          </div>
-        </div>
-        <p class="card-desc">Your outfit journal. Snap what you wear and find any look again in seconds.</p>
-        <div class="card-pills">
-          <span class="pill">Outfit Timeline</span>
-          <span class="pill">Color Tags</span>
-          <span class="pill">Style Stats</span>
-        </div>
-      </div>
-      <div class="card-footer has-two-stores">
-        <a class="btn-guide" href="outfit_memory.html">Learn More →</a>
-        <a class="btn-play" style="background:#f778ba;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.outfitmemory" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5 5.22.46z"/></svg>
-          Google Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6846326534" target="_blank" rel="noopener" aria-label="Download Outfit Memory on the App Store">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
-        </a>
-      </div>
-    </div>
-
-    <!-- OpsMon -->
-    <div class="app-card" style="--card-accent: #3fb950;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="https://play-lh.googleusercontent.com/CrFSMTNJBNa1JYD0mLi9HqNH_oJ1qIHmWOKFtv9-J2CYQ1y2r_xKXNOGqJrS8kXImg=s180"
-              alt="OpsMon icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='🖥️'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">OpsMon</div>
-            <span class="card-tag" style="--card-accent:#3fb950; background:rgba(63,185,80,.06);">DevOps · Monitoring</span>
-          </div>
-        </div>
-        <p class="card-desc">SSL certificate, TCP port, HTTP endpoint, and latency monitoring — 100% on-device. No cloud, no account, no agent required.</p>
-        <div class="card-pills">
-          <span class="pill">TLS / HTTPS</span>
-          <span class="pill">TCP Port</span>
-          <span class="pill">HTTP Status</span>
-          <span class="pill">Latency</span>
-        </div>
-      </div>
-      <div class="card-footer">
-        <a class="btn-guide" href="opsmon_guide.html">User Guide →</a>
-        <a class="btn-play" style="background:#3fb950;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.opsmon" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5 5.22.46z"/></svg>
-          Play
-        </a>
-      </div>
-    </div>
-
-    <!-- WiFi Metric -->
-    <div class="app-card" style="--card-accent: #58a6ff;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="https://play-lh.googleusercontent.com/KgqA5CQXL0d7-_9q8FZkgNaLt5dz6xdvzHR8sE3hj6OhQ8q6mrOZlAGqJ1VJ4b9DDs=s180"
-              alt="WiFi Metric icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='📶'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">WiFi Metric</div>
-            <span class="card-tag">Network · Analyzer</span>
-          </div>
-        </div>
-        <p class="card-desc">Professional WiFi analyzer with real dBm signal readings, List &amp; Map view, BSSID metadata, vendor lookup, and estimated AP distance.</p>
-        <div class="card-pills">
-          <span class="pill">RSSI / dBm</span>
-          <span class="pill">Map View</span>
-          <span class="pill">Wi-Fi 6</span>
-          <span class="pill">WPA3</span>
-        </div>
-      </div>
-      <div class="card-footer">
-        <a class="btn-guide" href="wifimetric.html">Learn More →</a>
-        <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.jurassiclab.wifimetric" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5 5.22.46z"/></svg>
-          Play
-        </a>
-      </div>
-    </div>
-
-    <!-- OmniOracle -->
-    <div class="app-card" style="--card-accent: #bc8cff;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="https://play-lh.googleusercontent.com/RhFa3YNZJj6BsajSVIxBsPDiHrCRmQ4T6bsMerF_sJ0uLHNJF-tF6DEVLkKCLHBOhQ=s180"
-              alt="OmniOracle icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='🔮'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">OmniOracle</div>
-            <span class="card-tag" style="--card-accent:#bc8cff; background:rgba(188,140,255,.06);">AI · Divination</span>
-          </div>
-        </div>
-        <p class="card-desc">Explore your destiny with AI-powered divination. Ancient wisdom meets modern intelligence — I Ching, Tarot, and more.</p>
-        <div class="card-pills">
-          <span class="pill">I Ching</span>
-          <span class="pill">Tarot</span>
-          <span class="pill">AI-Powered</span>
-        </div>
-      </div>
-      <div class="card-footer has-two-stores">
-        <a class="btn-guide" href="omnioracle_ai.html">Learn More →</a>
-        <a class="btn-play" style="background:#bc8cff;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.omnioracle" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5 5.22.46z"/></svg>
-          Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6847109765" target="_blank" rel="noopener" aria-label="Download OmniOracle on the App Store">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
-        </a>
-      </div>
-    </div>
-
-    <!-- Puzzle DuoGo -->
-    <div class="app-card" style="--card-accent: #f0883e;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="https://play-lh.googleusercontent.com/Mc8wXQ6KRXDMk5UKCFqwUYvCpovdHFIbTPpTxPMVJX0LnVGmjAUQQ0fYdAiW1Y7YvQ=s180"
-              alt="Puzzle DuoGo icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='🧩'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">Puzzle DuoGo</div>
-            <span class="card-tag" style="--card-accent:#f0883e; background:rgba(240,136,62,.06);">Puzzle · Game</span>
-          </div>
-        </div>
-        <p class="card-desc">Swap &amp; Slide: the ultimate puzzle challenge. Intuitive mechanics, satisfying progression, and brain-bending levels for all ages.</p>
-        <div class="card-pills">
-          <span class="pill">Swap &amp; Slide</span>
-          <span class="pill">Brain Puzzle</span>
-          <span class="pill">All Ages</span>
-        </div>
-      </div>
-      <div class="card-footer has-two-stores">
-        <a class="btn-guide" href="puzzle_duogo.html">Learn More →</a>
-        <a class="btn-play" style="background:#f0883e;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.puzzleduogo" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5 5.22.46z"/></svg>
-          Google Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6846065382" target="_blank" rel="noopener" aria-label="Download Puzzle DuoGo on the App Store">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
-        </a>
-      </div>
-    </div>
-
-    <!-- Math Age -->
-    <div class="app-card" style="--card-accent: #e3b341;">
-      <div class="card-top">
-        <div class="card-header">
-          <div class="app-icon-wrap">
-            <img
-              src="https://play-lh.googleusercontent.com/T5JpzQpMi2ixCN85n7sKvKrPJMp95RxCpHQ8fBGXkv4kIFNklMJbRJV3P-kLIz7ftw=s180"
-              alt="Math Age icon"
-              onerror="this.style.display='none'; this.parentElement.textContent='🧮'"
-            />
-          </div>
-          <div class="card-title-group">
-            <div class="card-title">Math Age</div>
-            <span class="card-tag" style="--card-accent:#e3b341; background:rgba(227,179,65,.06);">Math · Education</span>
-          </div>
-        </div>
-        <p class="card-desc">Fun math games and logic puzzles that sharpen your mental arithmetic. Great for kids, students, and anyone who loves a good number challenge.</p>
-        <div class="card-pills">
-          <span class="pill">Mental Math</span>
-          <span class="pill">Logic Puzzles</span>
-          <span class="pill">Education</span>
-        </div>
-      </div>
-      <div class="card-footer has-two-stores">
-        <a class="btn-guide" href="mathage.html">Learn More →</a>
-        <a class="btn-play" style="background:#e3b341;" href="https://play.google.com/store/apps/details?id=com.jurassiclab.mathage" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.04-.22l12.2-7.05-2.82-2.82-11.42 10.09zM20.54 9.3 17.3 7.43 14.23 10.5l3.08 3.08 3.23-1.87a2.01 2.01 0 0 0 0-3.41zM1.2.48A2 2 0 0 0 .5 2v20a2 2 0 0 0 .7 1.52L13.34 12 1.2.48zM5.22.46 16.64 7.5 5.22.46z"/></svg>
-          Google Play
-        </a>
-        <a class="btn-appstore" href="https://apps.apple.com/app/id6845455443" target="_blank" rel="noopener" aria-label="Download MathAge on the App Store">
-          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
-        </a>
-      </div>
-    </div>
-
-  </div>
-
-  <section id="support" class="support-section">
-    <div class="support-box">
-      <div class="support-info">
-        <h2>App Support &amp; Feedback</h2>
-        <p>
-          Need help with any Jurassic Lab app, found a bug, or have an idea for a new feature?
-          We'd love to hear from you.
-        </p>
-        <ul class="support-list">
-          <li><strong>Developer:</strong> Jurassic Lab</li>
-          <li><strong>Platform:</strong> Android &amp; iOS</li>
-          <li><strong>Response Time:</strong> Typically within 1–2 business days</li>
-          <li><strong>Bug Reports:</strong> Please include the app name, your device model, and OS version.</li>
-        </ul>
-      </div>
-      <div class="contact-card">
-        <h3>Contact Technical Support</h3>
-        <p>Send us an email anytime for support, questions, or feedback:</p>
-        <a href="mailto:jurassiclab2000@gmail.com?subject=Jurassic%20Lab%20App%20Support%20Inquiry" class="email-pill">
-          jurassiclab2000@gmail.com
-        </a>
-      </div>
-    </div>
-  </section>
+</div></nav>
+<header class="hero" id="top"><div class="wrap"><div class="eyebrow">Jurassic Lab collection</div><h1>Apps for curious minds.</h1><p>Thoughtful mobile tools for exploring the world, learning skills, and getting things done.</p></div></header>
+<main class="wrap">
+<section id="featured"><div class="section-head"><h2>Featured Apps</h2><span>Three picks from Jurassic Lab</span></div>
+<div class="featured-grid">
+<article class="feature">
+<div class="art" style="--art:linear-gradient(135deg,#063f40,#10756c 55%,#18394e)">
+<svg viewBox="0 0 360 174" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="earth"><stop stop-color="#51d5a0" stop-opacity=".65"/><stop offset="1" stop-color="#062f41" stop-opacity=".3"/></radialGradient><clipPath id="globeclip"><circle cx="180" cy="87" r="76"/></clipPath></defs>
+<g fill="none" stroke="#b7f5dd" opacity=".23"><ellipse cx="180" cy="87" rx="142" ry="47" transform="rotate(-17 180 87)"/><ellipse cx="180" cy="87" rx="161" ry="57" transform="rotate(-17 180 87)"/></g>
+<circle cx="180" cy="87" r="76" fill="url(#earth)" stroke="#a3f4d2" stroke-width="1.5"/>
+<g clip-path="url(#globeclip)" fill="none" stroke="#b9f5dc" opacity=".46"><ellipse cx="180" cy="87" rx="46" ry="76"/><ellipse cx="180" cy="87" rx="18" ry="76"/><path d="M100 87h160 M107 57q73 22 146 0 M107 117q73 -22 146 0 M123 32q57 19 114 0 M123 142q57 -19 114 0"/></g>
+<path d="M139 43l18 3 7 11-9 9-12 2 3 13-12 5-8-14-7-5 5-14zm55 13 17-8 18 12 8 15-13 8-7 17-13 4-6-17-15-13zm-23 37 16 2 8 14-7 20-10 14-8-17-5-18z" fill="#9be6ad" opacity=".8"/>
+<g fill="#d4ffeb"><circle cx="65" cy="119" r="3"/><circle cx="285" cy="49" r="3"/><circle cx="307" cy="108" r="2"/></g></svg></div>
+<div class="feature-body"><div class="identity"><img class="icon" src="img/gaiascout_icon.png" alt=""><div><div class="category">Nature · Live cameras</div><h3>GaiaScout</h3></div></div><p>Explore live cameras around the world, from wildlife and oceans to cities and space.</p><div class="actions"><a class="primary" href="gaiascout.html">Explore app →</a><a class="text-link" href="https://apps.apple.com/app/id6843919877">App Store ↗</a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.jurassiclab.gaiascout">Google Play ↗</a></div></div>
+</article>
+<article class="feature">
+<div class="art" style="--art:linear-gradient(135deg,#8a431d,#d78c26 55%,#f3b84d)">
+<svg viewBox="0 0 360 174" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<g fill="none" stroke="#ffe7a6" opacity=".26"><circle cx="180" cy="87" r="75"/><circle cx="180" cy="87" r="94"/><path d="M0 137L360 37M0 157L360 57M0 117L360 17"/></g>
+<g transform="translate(112 23) rotate(-10 36 50)"><rect width="65" height="76" rx="15" fill="#ffe8a9" opacity=".92"/><text x="32" y="51" text-anchor="middle" font-size="43" font-weight="700" fill="#9b5218">×</text></g>
+<g transform="translate(178 67) rotate(9 36 40)"><rect width="70" height="77" rx="16" fill="#fff4d7"/><text x="35" y="53" text-anchor="middle" font-size="43" font-weight="700" fill="#a5571c">7</text></g>
+<text x="74" y="125" fill="#ffe9ab" font-size="29" font-weight="600" opacity=".8">+</text><text x="269" y="49" fill="#ffe9ab" font-size="26" opacity=".8">=</text>
+</svg></div>
+<div class="feature-body"><div class="identity"><div class="icon math-icon" aria-hidden="true">∑<img src="https://play-lh.googleusercontent.com/T5JpzQpMi2ixCN85n7sKvKrPJMp95RxCpHQ8fBGXkv4kIFNklMJbRJV3P-kLIz7ftw=s180" alt="" onerror="this.remove()"></div><div><div class="category">Math · Education</div><h3>MathAge</h3></div></div><p>Build mental math skills with playful number challenges and logic puzzles.</p><div class="actions"><a class="primary" href="mathage.html">Explore app →</a><a class="text-link" href="https://apps.apple.com/app/id6845455443">App Store ↗</a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.jurassiclab.mathage">Google Play ↗</a></div></div>
+</article>
+<article class="feature">
+<div class="art" style="--art:linear-gradient(135deg,#17376c,#286bc1 55%,#5a9ae0)">
+<svg viewBox="0 0 360 174" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<g fill="none" stroke="#c2e2ff" opacity=".23"><circle cx="180" cy="87" r="61"/><circle cx="180" cy="87" r="81"/><path d="M0 87h360 M180 0v174"/></g>
+<g stroke="#cceaff" stroke-width="6" stroke-linecap="round"><path d="M82 82v10 M96 73v28 M110 62v50 M124 72v30 M138 50v74 M152 35v104 M166 51v72 M180 25v124 M194 42v90 M208 54v66 M222 43v88 M236 66v42 M250 72v30 M264 79v16 M278 83v8"/></g>
+<g fill="#fff" opacity=".8"><circle cx="60" cy="87" r="3"/><circle cx="299" cy="87" r="3"/></g>
+</svg></div>
+<div class="feature-body"><div class="identity"><img class="icon" src="img/copyme_icon.png" alt=""><div><div class="category">Language · Speaking</div><h3>CopyMe</h3></div></div><p>Practice English speaking and listening rhythm with guided shadowing exercises.</p><div class="actions"><a class="primary" href="copyme.html">Explore app →</a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.jurassiclab.copyme">Google Play ↗</a></div></div>
+</article>
+</div></section>
+<section class="secondary" id="upcoming"><div class="section-head"><h2>Coming Soon</h2><span>In onboarding</span></div><div class="mini-grid">
+<a class="mini" href="qrlens.html"><img class="icon" src="img/qrlens_icon.png" alt=""><div class="mini-info"><h3>QR Lens</h3><p>Security · QR inspector</p></div><span class="status">Coming soon</span></a>
+<a class="mini" href="world_time_pal.html"><img class="icon" src="img/world_time_pal_icon.png" alt=""><div class="mini-info"><h3>World Time Pal</h3><p>Time zone comparison</p></div><span class="status">In review</span></a>
+</div></section>
+<section class="secondary" id="apps"><div class="section-head"><h2>More Apps</h2><span>Explore the rest of the collection</span></div><div class="mini-grid">
+<article class="mini more-card"><img class="icon" src="img/outfitmemory-icon.png" alt="" loading="lazy"><div class="mini-info"><h3>Outfit Memory</h3><p>Lifestyle · Fashion</p><div class="mini-actions"><a href="outfit_memory.html">Details →</a><a href="https://play.google.com/store/apps/details?id=com.jurassiclab.outfitmemory" target="_blank" rel="noopener noreferrer">Google Play ↗</a><a href="https://apps.apple.com/app/id6846326534" target="_blank" rel="noopener noreferrer">App Store ↗</a></div></div></article>
+<article class="mini more-card"><img class="icon" src="https://play-lh.googleusercontent.com/CrFSMTNJBNa1JYD0mLi9HqNH_oJ1qIHmWOKFtv9-J2CYQ1y2r_xKXNOGqJrS8kXImg=s180" alt="" loading="lazy"><div class="mini-info"><h3>OpsMon</h3><p>DevOps · Monitoring</p><div class="mini-actions"><a href="opsmon_guide.html">Details →</a><a href="https://play.google.com/store/apps/details?id=com.jurassiclab.opsmon" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div></div></article>
+<article class="mini more-card"><img class="icon" src="https://play-lh.googleusercontent.com/KgqA5CQXL0d7-_9q8FZkgNaLt5dz6xdvzHR8sE3hj6OhQ8q6mrOZlAGqJ1VJ4b9DDs=s180" alt="" loading="lazy"><div class="mini-info"><h3>WiFi Metric</h3><p>Network · Analyzer</p><div class="mini-actions"><a href="wifimetric.html">Details →</a><a href="https://play.google.com/store/apps/details?id=com.jurassiclab.wifimetric" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div></div></article>
+<article class="mini more-card"><img class="icon" src="https://play-lh.googleusercontent.com/RhFa3YNZJj6BsajSVIxBsPDiHrCRmQ4T6bsMerF_sJ0uLHNJF-tF6DEVLkKCLHBOhQ=s180" alt="" loading="lazy"><div class="mini-info"><h3>OmniOracle</h3><p>AI · Divination</p><div class="mini-actions"><a href="omnioracle_ai.html">Details →</a><a href="https://play.google.com/store/apps/details?id=com.jurassiclab.omnioracle" target="_blank" rel="noopener noreferrer">Google Play ↗</a><a href="https://apps.apple.com/app/id6847109765" target="_blank" rel="noopener noreferrer">App Store ↗</a></div></div></article>
+<article class="mini more-card"><img class="icon" src="https://play-lh.googleusercontent.com/Mc8wXQ6KRXDMk5UKCFqwUYvCpovdHFIbTPpTxPMVJX0LnVGmjAUQQ0fYdAiW1Y7YvQ=s180" alt="" loading="lazy"><div class="mini-info"><h3>Puzzle DuoGo</h3><p>Puzzle · Game</p><div class="mini-actions"><a href="puzzle_duogo.html">Details →</a><a href="https://play.google.com/store/apps/details?id=com.jurassiclab.puzzleduogo" target="_blank" rel="noopener noreferrer">Google Play ↗</a><a href="https://apps.apple.com/app/id6846065382" target="_blank" rel="noopener noreferrer">App Store ↗</a></div></div></article>
+</div></section>
+<section class="support" id="support"><div><h2>App Support &amp; Feedback</h2><p>Need help, found a bug, or have a feature idea? Contact Jurassic Lab.</p><ul><li>Developer · Jurassic Lab</li><li>Platforms · Android &amp; iOS</li><li>Response time · Typically 1–2 business days</li><li>For bug reports, include the app name, device model, and OS version.</li></ul></div><div class="contact"><h3>Contact Technical Support</h3><p>Send us an email for support, questions, or feedback.</p><a href="mailto:jurassiclab2000@gmail.com?subject=Jurassic%20Lab%20App%20Support%20Inquiry">jurassiclab2000@gmail.com ↗</a></div></section>
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <img src="img/jurassic-lab-avatar-small.png" alt="Jurassic Lab" style="width:32px;height:32px;border-radius:50%;opacity:.7;" />
-    <span>© 2026 Jurassic Lab. All rights reserved.</span>
-    <a href="app-ads.txt">app-ads.txt</a>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Jurassic Lab</span><a href="app-ads.txt">app-ads.txt</a></div></footer>
 
 </body>
 </html>
