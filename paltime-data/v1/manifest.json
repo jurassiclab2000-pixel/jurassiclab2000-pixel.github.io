@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "cityDataVersion": "718a8d1f5a3bc300b9376b71c01f885e2d565468a372462c39ab6d1a74643053",
+  "cityDataVersion": "105f71593013be83da2724536412575a9bc871de49e1418a247702e4d431d5c3",
   "tzdbVersion": "0.11.2",
-  "generatedAt": "2026-12-21T11:50:36.993467+00:00",
+  "generatedAt": "2026-12-28T13:08:15.535148+00:00",
   "source": "GeoNames cities15000 + alternateNamesV2; Unicode CLDR",
   "license": "GeoNames CC BY 4.0; Unicode CLDR license",
   "files": {
     "cityDb": {
       "path": "city.db",
-      "sha256": "718a8d1f5a3bc300b9376b71c01f885e2d565468a372462c39ab6d1a74643053"
+      "sha256": "105f71593013be83da2724536412575a9bc871de49e1418a247702e4d431d5c3"
     },
     "cities": {
       "path": "cities.json.gz",
-      "sha256": "23b1416f1ad513951bb9544525b9af336c0b4b3587191876532f933848366e06",
+      "sha256": "c264417f2a85972e473f289c51d8c86af0ea80902543b4a2cf8412c3cdf63354",
       "encoding": "gzip"
     },
     "timezone": {
