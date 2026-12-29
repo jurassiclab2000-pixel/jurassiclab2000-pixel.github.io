@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpsMon — User Guide</title>
   <meta name="description" content="OpsMon user guide — learn how to monitor TLS, TCP, HTTP, and Latency on your device. No account required. Includes advertising provided by Google AdMob." />
-  <meta name="keywords" content="OpsMon, server monitor, TLS monitor, TCP monitor, HTTP monitor, latency monitor, devops tools, sysadmin tools, self-hosted monitoring, homelab, Android monitoring app, SSL certificate monitor, endpoint health check, uptime monitor, no cloud monitoring, privacy monitoring, agentless monitor, indie developer tools, port checker, DNS monitor, HTTP status checker, response time monitor, infrastructure monitoring, service health, on-device monitoring" />
+  <meta name="keywords" content="OpsMon, server monitor, TLS monitor, TCP monitor, HTTP monitor, latency monitor, devops tools, sysadmin tools, self-hosted monitoring, homelab, Android monitoring app, iOS monitoring app, SSL certificate monitor, endpoint health check, uptime monitor, no cloud monitoring, privacy monitoring, agentless monitor, indie developer tools, port checker, DNS monitor, HTTP status checker, response time monitor, infrastructure monitoring, service health, on-device monitoring" />
   <meta name="author" content="JurassicLab" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="OpsMon — User Guide" />
@@ -278,7 +278,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "OpsMon",
-    "operatingSystem": "Android",
+    "operatingSystem": "Android, iOS",
     "applicationCategory": "DeveloperApplication",
     "description": "A lightweight, privacy-first server and service monitoring tool for developers, sysadmins, and self-hosters.",
     "url": "https://play.google.com/store/apps/details?id=com.jurassiclab.opsmon",
@@ -339,6 +339,14 @@
     </a>
   </div>
 </div>
+
+<!-- Platform guidance -->
+<section>
+  <div class="section-label" data-i18n="platform.title">Android and iOS</div>
+  <p class="section-desc" data-i18n="platform.screens">The screenshots in this guide show Android. Labels and layouts may differ on iPhone and iPad.</p>
+  <p class="section-desc" data-i18n="platform.background">On iOS, the system may suspend the app in the background. Check timing can vary, and continuous monitoring or immediate alerts are not guaranteed. Open OpsMon to review results.</p>
+  <p class="section-desc" data-i18n="platform.network">If iOS asks for local network access when you check a device on your network, allow it if you want to reach that device. You can change access in Settings → Privacy & Security → Local Network.</p>
+</section>
 
 <!-- Overview -->
 <section>
@@ -873,6 +881,48 @@ const translations = {
 // ─────────────────────────────────────────────
 //  Core i18n Engine
 // ─────────────────────────────────────────────
+
+// Platform guidance
+const platformTranslations = {
+  "en": {
+    "platform.title": "Android and iOS",
+    "platform.screens": "The screenshots in this guide show Android. Labels and layouts may differ on iPhone and iPad.",
+    "platform.background": "On iOS, the system may suspend the app in the background. Check timing can vary, and continuous monitoring or immediate alerts are not guaranteed. Open OpsMon to review results.",
+    "platform.network": "If iOS asks for local network access when you check a device on your network, allow it if you want to reach that device. You can change access in Settings → Privacy & Security → Local Network."
+  },
+  "zh-TW": {
+    "platform.title": "Android 與 iOS",
+    "platform.screens": "本指南的螢幕截圖為 Android 版。iPhone 和 iPad 上的標籤與版面配置可能不同。",
+    "platform.background": "在 iOS 上，系統可能會暫停背景中的 App。檢測時間可能變動，無法保證持續監控或即時警示。請開啟 OpsMon 查看結果。",
+    "platform.network": "若 iOS 在檢測區域網路裝置時要求本機網路存取權，您可視需要允許。您可以在「設定 → 隱私權與安全性 → 區域網路」變更權限。"
+  },
+  "zh-CN": {
+    "platform.title": "Android 和 iOS",
+    "platform.screens": "本指南的截图来自 Android 版。iPhone 和 iPad 上的标签和布局可能有所不同。",
+    "platform.background": "在 iOS 上，系统可能会暂停后台中的 App。检测时间可能变化，无法保证持续监控或即时提醒。请打开 OpsMon 查看结果。",
+    "platform.network": "如果 iOS 在检测局域网设备时请求本地网络访问权限，您可以按需允许。可在“设置 → 隐私与安全性 → 本地网络”中更改权限。"
+  },
+  "ja": {
+    "platform.title": "Android と iOS",
+    "platform.screens": "このガイドの画面は Android 版です。iPhone や iPad では表示や項目名が異なる場合があります。",
+    "platform.background": "iOS ではバックグラウンドのアプリが停止される場合があります。チェックの実行時刻は変動し、継続的な監視や即時通知は保証されません。OpsMon を開いて結果を確認してください。",
+    "platform.network": "ネットワーク内の機器を確認するときに iOS がローカルネットワークへのアクセスを求めた場合、必要に応じて許可してください。「設定 → プライバシーとセキュリティ → ローカルネットワーク」で変更できます。"
+  },
+  "ko": {
+    "platform.title": "Android 및 iOS",
+    "platform.screens": "이 가이드의 스크린샷은 Android 버전입니다. iPhone과 iPad에서는 표시와 항목 이름이 다를 수 있습니다.",
+    "platform.background": "iOS는 백그라운드에서 앱을 일시 중단할 수 있습니다. 검사 시점은 달라질 수 있으며 지속적인 모니터링이나 즉각적인 알림은 보장되지 않습니다. OpsMon을 열어 결과를 확인하세요.",
+    "platform.network": "네트워크 장치를 검사할 때 iOS가 로컬 네트워크 접근을 요청하면 필요에 따라 허용하세요. 설정 → 개인정보 보호 및 보안 → 로컬 네트워크에서 권한을 변경할 수 있습니다."
+  },
+  "de": {
+    "platform.title": "Android und iOS",
+    "platform.screens": "Die Screenshots in dieser Anleitung zeigen Android. Bezeichnungen und Layout können auf iPhone und iPad abweichen.",
+    "platform.background": "iOS kann die App im Hintergrund anhalten. Prüfzeitpunkte können variieren, kontinuierliche Überwachung und sofortige Warnungen sind nicht garantiert. Öffnen Sie OpsMon, um die Ergebnisse anzusehen.",
+    "platform.network": "Wenn iOS beim Prüfen eines Geräts im lokalen Netzwerk Zugriff anfordert, erlauben Sie ihn bei Bedarf. Die Berechtigung lässt sich unter Einstellungen → Datenschutz & Sicherheit → Lokales Netzwerk ändern."
+  }
+};
+Object.entries(platformTranslations).forEach(([lang, entries]) => Object.assign(translations[lang], entries));
+
 const LANG_KEY = 'opsmon_lang';
 const SUPPORTED = ['en', 'zh-TW', 'zh-CN', 'ja', 'ko', 'de'];
 
