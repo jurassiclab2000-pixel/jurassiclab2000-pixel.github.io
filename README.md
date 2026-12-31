@@ -36,7 +36,9 @@
 * [Outfit Memory - Learn More](https://jurassiclab2000-pixel.github.io/outfit_memory.html)
 * [Outfit Memory - Terms of Use](https://jurassiclab2000-pixel.github.io/outfit_terms_of_use.html)
 
-### CopyMe 
+### CopyMe
+* [Apple App Store — Live on iOS](https://apps.apple.com/app/id6843965398)
+* [Google Play](https://play.google.com/store/apps/details?id=com.jurassiclab.copyme)
 * [CopyMe Privacy Policy](https://jurassiclab2000-pixel.github.io/copyme_privacy_policy.html)
 * [CopyMe - Terms of Use](https://jurassiclab2000-pixel.github.io/copyme_terms_of_use.html)
 * [CopyMe Overview](https://jurassiclab2000-pixel.github.io/copyme.html)
